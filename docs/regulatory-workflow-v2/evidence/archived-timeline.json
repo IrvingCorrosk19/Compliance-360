@@ -1,0 +1,30 @@
+[
+  {
+    "sequence": 1,
+    "eventType": "TechnicalReviewCompleted",
+    "actorUserId": "1f613328-1fae-40e3-8a29-029a8ee3e691",
+    "actorRole": null,
+    "fromStatus": "UnderTechnicalReview",
+    "toStatus": "ReadyForSubmission",
+    "field": "technical-review",
+    "beforeJson": null,
+    "afterJson": null,
+    "reason": "Revisión técnica independiente completa para certificación QM",
+    "correlationId": "baabd29b34e1440d9bf1b00ec7c1c3ec",
+    "occurredAtUtc": "2026-07-18T13:11:00.199915+00:00"
+  },
+  {
+    "sequence": 2,
+    "eventType": "DossierArchived",
+    "actorUserId": "7c2a7670-5438-4512-a2c0-97f7acb26539",
+    "actorRole": null,
+    "fromStatus": "Closed",
+    "toStatus": "Archived",
+    "field": "status",
+    "beforeJson": null,
+    "afterJson": null,
+    "reason": "Soft archive after terminal Workflow V2 completion",
+    "correlationId": "c5d120471c9346148851b5a0f3d3a7f4",
+    "occurredAtUtc": "2026-07-18T13:17:49.915468+00:00"
+  }
+]

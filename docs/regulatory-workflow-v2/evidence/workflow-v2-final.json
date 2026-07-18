@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-07-18T13:17:49.971Z",
+  "tenantId": "82af3877-2786-4d39-bce8-c981101c771d",
+  "scenario": {
+    "stamp": "1784380635908",
+    "productId": "f1e1e321-d035-44a8-aa96-95ed364af850",
+    "dossierId": "1b94c662-0cf7-482b-bf78-472780e611a4",
+    "caseNumber": "RA-20260718-1395",
+    "revision": 34,
+    "staleConflictStatus": 409,
+    "scopedRequirementId": "cb37f193-3cd2-44d6-9c78-cfd404f0b75f",
+    "outOfScopeRequirementId": "1d9a4259-e26e-45b9-8d59-02c93fafb411",
+    "correctionId": "92731f02-60a8-4f41-bd82-36962a913bf2",
+    "terminalDossierId": "eecdbbf0-bd77-414f-925e-3ab713891114",
+    "archiveDossierId": "5c1a9f1b-8ccd-4cb7-aa28-da8804f20765"
+  },
+  "passed": true,
+  "phases": [
+    {
+      "phase": "RA-SPEC UI creates product and Draft dossier",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:19.961Z"
+    },
+    {
+      "phase": "RA-SPEC persists and edits V2 metadata with revision",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:20.284Z"
+    },
+    {
+      "phase": "stale expectedRevision returns exact HTTP 409",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:20.397Z"
+    },
+    {
+      "phase": "RA-SPEC advances Draft to UnderTechnicalReview",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:21.794Z"
+    },
+    {
+      "phase": "RA-REV requests scoped correction",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:23.862Z"
+    },
+    {
+      "phase": "RA-SPEC rejects out-of-scope evidence without persistence",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:25.293Z"
+    },
+    {
+      "phase": "RA-SPEC uploads real SHA-256 V1 and V2 evidence",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:26.039Z"
+    },
+    {
+      "phase": "RA-SPEC submits correction and RA-REV completes review",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:34.128Z"
+    },
+    {
+      "phase": "Viewer is 403 on every V2 mutation family",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:35.248Z"
+    },
+    {
+      "phase": "TAC and RA-ADM cannot review, approve or override",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:37.437Z"
+    },
+    {
+      "phase": "timeline is append-only, sequential and complete",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:38.337Z"
+    },
+    {
+      "phase": "reopen enforces requester separation and two distinct approvers",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:44.368Z"
+    },
+    {
+      "phase": "override enforces requester separation and two distinct approvers",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:48.431Z"
+    },
+    {
+      "phase": "soft archive preserves the complete timeline",
+      "passed": true,
+      "detail": "PASS",
+      "at": "2026-07-18T13:17:49.970Z"
+    }
+  ]
+}
