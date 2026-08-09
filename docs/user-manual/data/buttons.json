@@ -317,5 +317,28 @@
     ],
     "perm": "NOTIFICATION.READ / MANAGE",
     "result": "Descarga CSV operativo"
+  },
+  {
+    "id": "supplier-create",
+    "screen": "suppliers",
+    "label": "Crear registro real",
+    "action": "POST /tenants/{tenant}/suppliers",
+    "roles": [
+      "supplier-manager"
+    ],
+    "perm": "SUPPLIER.CREATE",
+    "pre": "Razón social + identificación fiscal",
+    "result": "Proveedor listado en Supplier Management"
+  },
+  {
+    "id": "supplier-open-module",
+    "screen": "suppliers",
+    "label": "Nav · Suppliers",
+    "action": "Navegar a #/suppliers",
+    "roles": [
+      "supplier-manager"
+    ],
+    "perm": "SUPPLIER.READ",
+    "result": "Abre el módulo Supplier Management"
   }
 ]

@@ -249,6 +249,35 @@ ROLES = [
         "tutorials": ["qm-external", "qm-limits", "qm-audit"],
         "file": "quality-manager.html",
     },
+    {
+        "id": "supplier-manager",
+        "name": "Supplier Manager",
+        "short": "SUP",
+        "color": "#f97316",
+        "icon": "truck",
+        "purpose": "Gestiona proveedores: expediente, documentos, evaluaciones, homologación y alertas de vencimiento. No opera expedientes regulatorios ni configura Alert Center.",
+        "can": [
+            "Abrir Supplier Management (#/suppliers) con SUPPLIER.READ",
+            "Crear proveedores (razón social, RUC/tax ID, país) — SUPPLIER.CREATE",
+            "Actualizar proveedores, suspender y rechazar documentos — SUPPLIER.UPDATE",
+            "Validar documentos y homologar proveedores — SUPPLIER.APPROVE",
+            "Consultar documentos controlados y reportes (DOCUMENT.READ / REPORT.READ)",
+            "Ver Audit Trail (AUDIT.READ)",
+            "Abrir Supplier Portal (#/supplier-portal) para colaboración con el proveedor",
+        ],
+        "cannot": [
+            "Preparar, revisar, aprobar o someter expedientes regulatorios (módulo RA)",
+            "Aprobar CAPA/documentos QMS como Quality Manager",
+            "Configurar providers SMTP de Alert Center (Notification Administrator; «Proveedores» del canal ≠ Supplier Management)",
+            "Administrar Storage / usuarios del tenant",
+        ],
+        "flowStage": "QMS · ciclo de vida del proveedor (alta → docs → evaluación → homologación)",
+        "receives": "Solicitudes de alta/evaluación de proveedores y documentos a validar.",
+        "delivers": "Proveedor registrado, documentado, evaluado y homologado (o suspendido) con trazabilidad en Audit Trail.",
+        "screens": ["login", "suppliers", "supplier-portal", "audit-trail"],
+        "tutorials": ["sup-login", "sup-open", "sup-create", "sup-lifecycle", "sup-portal", "sup-vs-na", "sup-audit"],
+        "file": "supplier-manager.html",
+    },
 ]
 
 SCREENS = [
@@ -269,6 +298,8 @@ SCREENS = [
     {"id": "regulatory-import", "name": "Importación", "route": "#/regulatory → Importación", "module": "Regulatory Affairs", "objective": "Stage XLSX del libro REGUTRACK."},
     {"id": "regulatory-config", "name": "Configuración", "route": "#/regulatory → Configuración", "module": "Regulatory Affairs", "objective": "Bootstrap regulatorio (autoridades + pack)."},
     {"id": "regulatory-sod", "name": "SoD Settings", "route": "#/regulatory → SoD Settings", "module": "Regulatory Affairs", "objective": "Consultar política de segregación de funciones."},
+    {"id": "suppliers", "name": "Supplier Management", "route": "#/suppliers", "module": "Suppliers", "objective": "Expediente proveedor, documentos, evaluaciones, homologación y alertas de vencimiento."},
+    {"id": "supplier-portal", "name": "Supplier Portal", "route": "#/supplier-portal", "module": "Suppliers", "objective": "Portal colaborativo para proveedores: documentos, homologación y respuestas."},
 ]
 
 FIELDS = [
@@ -288,6 +319,9 @@ FIELDS = [
     {"id": "licenseType", "screen": "regulatory-licenses", "label": "Tipo de licencia", "tech": "licenseType", "type": "text", "required": True, "purpose": "Tipo/descripción de la licencia operativa.", "example": "Distribución de dispositivos médicos", "invalid": "(vacío)", "roles": ["regulatory-administrator"]},
     {"id": "opportunityAmount", "screen": "regulatory-dashboard", "label": "Opportunity Amount", "tech": "opportunityAmount", "type": "currency", "required": False, "purpose": "Valor comercial asociado al producto/expediente. No cambia la decisión de autoridad; alimenta priorización y dashboard.", "example": "15000.00", "invalid": "texto no numérico", "roles": ["regulatory-specialist", "regulatory-manager"]},
     {"id": "maxReception", "screen": "regulatory-dossier-detail", "label": "Fecha máxima de recepción", "tech": "maximumReceptionOn", "type": "datetime", "required": False, "purpose": "Límite para recibir documentos del fabricante. Puede generar alertas si se vence en estado Espera docs fábrica.", "example": "2026-08-01T00:00:00Z", "invalid": "fecha mal formada", "roles": ["regulatory-specialist"]},
+    {"id": "supplier-legal-name", "screen": "suppliers", "label": "Razón social", "tech": "legalName", "type": "text", "required": True, "purpose": "Nombre legal del proveedor en el expediente de homologación.", "example": "Proveedor Enterprise Demo S.A.", "invalid": "(vacío)", "max": 220, "roles": ["supplier-manager"]},
+    {"id": "supplier-tax-id", "screen": "suppliers", "label": "Identificación fiscal", "tech": "taxIdentifier", "type": "text", "required": True, "purpose": "RUC / NIT / tax ID del proveedor. Debe ser único en el tenant.", "example": "RUC-1551234567-2-2026", "invalid": "(vacío) o duplicado", "max": 80, "roles": ["supplier-manager"]},
+    {"id": "supplier-country", "screen": "suppliers", "label": "País", "tech": "countryCode", "type": "text", "required": False, "purpose": "Código ISO de 2 letras del país del proveedor.", "example": "PA", "invalid": "más de 2 caracteres", "max": 2, "roles": ["supplier-manager"]},
 ]
 
 BUTTONS = [
@@ -310,6 +344,8 @@ BUTTONS = [
     {"id": "stage-xlsx", "screen": "regulatory-import", "label": "Stage XLSX", "action": "POST import stage", "roles": ["regulatory-administrator"], "perm": "CONFIGURE", "result": "Job de importación en staging"},
     {"id": "bootstrap", "screen": "regulatory-config", "label": "Bootstrap regulatorio", "action": "Seed authorities + pack", "roles": ["regulatory-administrator", "tenant-administrator"], "perm": "CONFIGURE", "result": "MINSA/CSS + pack de requisitos"},
     {"id": "back-dossiers", "screen": "regulatory-dossier-detail", "label": "← Expedientes", "action": "Volver al listado", "roles": ["*"], "result": "Vista Expedientes"},
+    {"id": "supplier-create", "screen": "suppliers", "label": "Crear registro real", "action": "POST /tenants/{tenant}/suppliers", "roles": ["supplier-manager"], "perm": "SUPPLIER.CREATE", "pre": "Razón social + identificación fiscal", "result": "Proveedor listado en Supplier Management"},
+    {"id": "supplier-open-module", "screen": "suppliers", "label": "Nav · Suppliers", "action": "Navegar a #/suppliers", "roles": ["supplier-manager"], "perm": "SUPPLIER.READ", "result": "Abre el módulo Supplier Management"},
 ]
 
 WORKFLOW = {
@@ -591,6 +627,43 @@ TUTORIALS = {
         "Menú → Audit Trail",
         "Busque eventos REGULATORY relevantes",
     ], "result": "Trazabilidad", "next": "—"},
+    "sup-login": {"title": "Iniciar sesión como Supplier Manager", "role": "supplier-manager", "steps": [
+        "Abra http://localhost:5272 → #/login",
+        "Use un usuario con rol Supplier Manager",
+        "Complete el login y verifique el tenant en el sidebar",
+    ], "result": "Sesión activa con permisos SUPPLIER.*", "next": "Abrir Supplier Management"},
+    "sup-open": {"title": "Abrir Supplier Management", "role": "supplier-manager", "steps": [
+        "En el menú lateral busque Suppliers",
+        "Abra #/suppliers",
+        "Revise columnas: razón social, tax ID, estado, score",
+    ], "result": "Módulo de proveedores visible", "next": "Crear proveedor"},
+    "sup-create": {"title": "Crear un proveedor", "role": "supplier-manager", "steps": [
+        "En #/suppliers complete Razón social e Identificación fiscal",
+        "Opcional: País (ej. PA)",
+        "Presione «Crear registro real»",
+        "Confirme que el proveedor aparece en el listado",
+    ], "result": "Proveedor creado vía POST /suppliers", "next": "Ciclo Register → Homologate"},
+    "sup-lifecycle": {"title": "Ciclo Register → Validate → Evaluate → Homologate", "role": "supplier-manager", "steps": [
+        "Registre el proveedor (SUPPLIER.CREATE)",
+        "Adjunte/valide documentos (SUPPLIER.UPDATE / APPROVE)",
+        "Ejecute evaluación y registre score",
+        "Homologue o suspenda según resultado",
+    ], "result": "Expediente proveedor actualizado", "next": "Supplier Portal"},
+    "sup-portal": {"title": "Usar Supplier Portal", "role": "supplier-manager", "steps": [
+        "Abra #/supplier-portal desde el menú",
+        "Revise ítems de colaboración / documentos pendientes",
+        "No confunda este portal con #/customer-portal",
+    ], "result": "Canal de colaboración con el proveedor", "next": "Audit Trail"},
+    "sup-vs-na": {"title": "No confundir con Alert Center Proveedores", "role": "supplier-manager", "steps": [
+        "Supplier Management = proveedores de negocio (#/suppliers)",
+        "Alert Center → Proveedores = SMTP/SendGrid (Notification Administrator)",
+        "Si necesita correo, pida configuración al Notification Administrator",
+    ], "result": "Roles y pantallas diferenciados", "next": "—"},
+    "sup-audit": {"title": "Verificar en Audit Trail", "role": "supplier-manager", "steps": [
+        "Abra #/audit-trail",
+        "Busque eventos relacionados con suppliers",
+        "Conserve evidencia de altas y homologaciones",
+    ], "result": "Trazabilidad del ciclo de proveedores", "next": "—"},
 }
 
 def write(path: Path, content: str) -> None:

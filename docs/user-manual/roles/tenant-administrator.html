@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/css/dark-theme.css" />
 </head>
 <body data-theme="light">
-  <a class="skip" href="#main">Saltar al contenido</a>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
   <header class="app-header">
     <a class="brand-lockup" href="../index.html">
       <div class="brand-mark">C360</div>
@@ -21,29 +21,31 @@
     <div class="header-actions">
       <span class="pill" style="--role-color:#6366f1">TAC</span>
       <span data-progress-role="tenant-administrator">0%</span>
-      <button type="button" class="btn" data-theme-set="light">Claro</button>
-      <button type="button" class="btn" data-theme-set="dark">Oscuro</button>
-      <button type="button" class="btn" data-theme-set="system">Sistema</button>
-      <a class="btn" href="../index.html">Inicio</a>
+            <button type="button" class="btn" data-lang-set="es" aria-pressed="true">ES</button>
+      <button type="button" class="btn" data-lang-set="en" aria-pressed="false">EN</button>
+<button type="button" class="btn" data-theme-set="light" data-i18n="theme_light">Claro</button>
+      <button type="button" class="btn" data-theme-set="dark" data-i18n="theme_dark">Oscuro</button>
+      <button type="button" class="btn" data-theme-set="system" data-i18n="theme_system">Sistema</button>
+      <a class="btn" href="../index.html" data-i18n="home">Inicio</a>
     </div>
   </header>
   <div class="layout">
     <nav class="sidebar" aria-label="Capítulos">
-      <h3>Capítulos</h3>
-      <a href="#who">1. ¿Quién soy?</a>
-      <a href="#responsibility">2. Responsabilidad</a>
-      <a href="#can">3. Qué puedo hacer</a>
-      <a href="#cannot">4. Qué no puedo</a>
-      <a href="#handoff">5–6. Recibo / Entrego</a>
-      <a href="#daily">7. Flujo diario</a>
-      <a href="#screens">8. Mis pantallas</a>
-      <a href="#tasks">9. Tareas frecuentes</a>
-      <a href="#common-errors">10. Errores comunes</a>
-      <a href="#sim-ui">Pantalla simulada</a>
-      <a href="#tutorials">Tutoriales</a>
-      <a href="#simulator-root">Simulador</a>
-      <a href="#role-checklist">Checklist</a>
-      <h3>Acceso real</h3>
+      <h3 data-i18n="chapters">Capítulos</h3>
+      <a href="#who" data-i18n="who">1. ¿Quién soy?</a>
+      <a href="#responsibility" data-i18n="responsibility">2. Responsabilidad</a>
+      <a href="#can" data-i18n="can_q">3. Qué puedo hacer</a>
+      <a href="#cannot" data-i18n="cannot_q">4. Qué no puedo</a>
+      <a href="#handoff" data-i18n="handoff">5–6. Recibo / Entrego</a>
+      <a href="#daily" data-i18n="daily">7. Flujo diario</a>
+      <a href="#screens" data-i18n="screens">8. Mis pantallas</a>
+      <a href="#tasks" data-i18n="tasks">9. Tareas frecuentes</a>
+      <a href="#common-errors" data-i18n="common_errors">10. Errores comunes</a>
+      <a href="#sim-ui" data-i18n="sim_ui">Pantalla simulada</a>
+      <a href="#tutorials" data-i18n="tutorials">Tutoriales</a>
+      <a href="#simulator-root" data-i18n="simulator">Simulador</a>
+      <a href="#role-checklist" data-i18n="checklist">Checklist</a>
+      <h3 data-i18n="real_access">Acceso real</h3>
       <p class="muted" style="font-size:.8rem">App: http://localhost:5272<br/>Login: #/login<br/>RA: #/regulatory</p>
     </nav>
     <main id="main" class="main">
@@ -55,24 +57,24 @@
         <div class="progress-ring"><span></span></div>
       </section>
 
-      <h2 class="section-title" id="responsibility">¿Cuál es mi responsabilidad?</h2>
+      <h2 class="section-title" id="responsibility" data-i18n="responsibility_q">¿Cuál es mi responsabilidad?</h2>
       <div class="card"><p>Usted participa en: <strong>IAM · configuración · sin operación de expediente</strong>.</p>
       <div class="flow" id="role-flow"></div></div>
 
-      <h2 class="section-title" id="can">¿Qué puedo hacer?</h2>
+      <h2 class="section-title" id="can" data-i18n="can_section">¿Qué puedo hacer?</h2>
       <div class="card"><ul class="list-tight"><li>Crear y desactivar usuarios (TENANT.USERS)</li><li>Asignar roles (TENANT.ROLES / RBAC.MANAGE), incluido Notification Administrator para Alert Center</li><li>Configurar branding y perfil del tenant</li><li>Ejecutar Bootstrap regulatorio / CONFIGURE (REGULATORY.CONFIGURE)</li><li>Ver SoD Settings (REGULATORY.SOD.MANAGE)</li><li>Consultar lecturas RA (productos, expedientes, CT/RS, licencias, dashboard)</li><li>Ver Audit Trail (AUDIT.READ / TENANT.AUDIT)</li></ul></div>
 
-      <h2 class="section-title" id="cannot">¿Qué no puedo hacer?</h2>
+      <h2 class="section-title" id="cannot" data-i18n="cannot_section">¿Qué no puedo hacer?</h2>
       <div class="card"><ul class="list-tight"><li>Crear expedientes (sin REGULATORY.DOSSIER.CREATE)</li><li>Aprobar internamente para sometimiento</li><li>Registrar sometimiento</li><li>Registrar aprobación externa MINSA/CSS + CT/RS</li><li>Sustituir al Specialist, Reviewer, Approver o Submitter en el flujo operativo</li></ul>
       <p class="muted">Si un botón no aparece, normalmente falta el permiso o SoD lo bloquea. No es un fallo de la pantalla.</p></div>
 
-      <h2 class="section-title" id="handoff">¿Qué recibo y qué entrego?</h2>
+      <h2 class="section-title" id="handoff" data-i18n="handoff_q">¿Qué recibo y qué entrego?</h2>
       <div class="card">
         <p><strong>Recibo:</strong> Solicitudes de acceso y asignación de roles del equipo regulatorio.</p>
         <p><strong>Entrego:</strong> Usuarios con el rol correcto y SoD habilitado para que el flujo Prep→Review→Approve→Submit funcione.</p>
       </div>
 
-      <h2 class="section-title" id="daily">Mi flujo de trabajo diario</h2>
+      <h2 class="section-title" id="daily" data-i18n="daily_q">Mi flujo de trabajo diario</h2>
       <div class="card">
         <ol>
           <li>Inicie sesión en <code>http://localhost:5272</code> → <code>#/login</code>.</li>
@@ -84,12 +86,12 @@
         </ol>
       </div>
 
-      <h2 class="section-title" id="screens">Mis pantallas</h2>
+      <h2 class="section-title" id="screens" data-i18n="screens_q">Mis pantallas</h2>
       <div class="role-grid">
         <article class="card"><h3>Inicio de sesión</h3><p class="muted"><code>#/login</code></p><p>Identificar usuario y obtener token JWT para el tenant.</p><p><strong>Cómo llegar:</strong> Menú lateral → #/login</p></article><article class="card"><h3>Tenant Administration</h3><p class="muted"><code>#/tenant-administration</code></p><p>Gestionar usuarios, roles y perfil del tenant.</p><p><strong>Cómo llegar:</strong> Menú lateral → #/tenant-administration</p></article><article class="card"><h3>Security</h3><p class="muted"><code>#/security</code></p><p>Configuración de seguridad del tenant (MFA/SSO según permisos).</p><p><strong>Cómo llegar:</strong> Menú lateral → #/security</p></article><article class="card"><h3>Audit Trail</h3><p class="muted"><code>#/audit-trail</code></p><p>Consultar eventos de auditoría.</p><p><strong>Cómo llegar:</strong> Menú lateral → #/audit-trail</p></article><article class="card"><h3>Dashboard RA</h3><p class="muted"><code>#/regulatory → Dashboard</code></p><p>Métricas de productos, CT activos, en trámite, requisitos críticos, detenidos >14d, por vencer.</p><p><strong>Cómo llegar:</strong> Menú lateral → #/regulatory → Dashboard</p></article><article class="card"><h3>Configuración</h3><p class="muted"><code>#/regulatory → Configuración</code></p><p>Bootstrap regulatorio (autoridades + pack).</p><p><strong>Cómo llegar:</strong> Menú lateral → #/regulatory → Configuración</p></article><article class="card"><h3>SoD Settings</h3><p class="muted"><code>#/regulatory → SoD Settings</code></p><p>Consultar política de segregación de funciones.</p><p><strong>Cómo llegar:</strong> Menú lateral → #/regulatory → SoD Settings</p></article>
       </div>
 
-      <h2 class="section-title" id="tasks">Tareas frecuentes y campos</h2>
+      <h2 class="section-title" id="tasks" data-i18n="tasks_q">Tareas frecuentes y campos</h2>
       <div class="card">
         <h3>Campos que usará</h3>
         <table class="table"><thead><tr><th>Campo</th><th>Obligatorio</th><th>Qué escribir</th><th>Ejemplo</th></tr></thead>
@@ -99,12 +101,12 @@
         <tbody><tr><td>Iniciar sesion / Completar login seguro</td><td>Token + redirección al dashboard</td><td>—</td></tr><tr><td>Bootstrap regulatorio</td><td>MINSA/CSS + pack de requisitos</td><td>CONFIGURE</td></tr><tr><td>← Expedientes</td><td>Vista Expedientes</td><td>—</td></tr></tbody></table>
       </div>
 
-      <h2 class="section-title" id="common-errors">Errores comunes</h2>
+      <h2 class="section-title" id="common-errors" data-i18n="errors_q">Errores comunes</h2>
       <div class="card">
         <p><button type="button" class="btn" data-error-id="viewer-edit">Simular: Viewer intenta editar</button></p><p><button type="button" class="btn" data-error-id="tac-operate">Simular: Tenant Administrator intenta operar el expediente</button></p><p><button type="button" class="btn" data-error-id="session">Simular: Sesión expirada</button></p>
       </div>
 
-      <h2 class="section-title" id="sim-ui">Pantalla recreada (interactiva)</h2>
+      <h2 class="section-title" id="sim-ui" data-i18n="sim_recreated">Pantalla recreada (interactiva)</h2>
       <div class="card">
         <p>Réplica visual de la Consola de Asuntos Regulatorios. Haga clic en los marcadores numerados.</p>
         <div class="sim-shell" style="position:relative">
@@ -140,13 +142,13 @@
         </div>
       </div>
 
-      <h2 class="section-title">Tutoriales paso a paso</h2>
+      <h2 class="section-title" data-i18n="tutorials_q">Tutoriales paso a paso</h2>
       <div id="tutorials"></div>
 
-      <h2 class="section-title">Simulación guiada</h2>
+      <h2 class="section-title" data-i18n="sim_guided">Simulación guiada</h2>
       <div id="simulator-root"></div>
 
-      <h2 class="section-title">Checklist de finalización</h2>
+      <h2 class="section-title" data-i18n="checklist_q">Checklist de finalización</h2>
       <div class="card checklist" id="role-checklist"></div>
 
       <p class="footer-note">Fuente: RoleCatalog.cs, regulatory-affairs.js, docs/regulatory-affairs/security (04, 17, 21, 24). No documenta el modelo anterior.</p>
@@ -156,15 +158,17 @@
   <div class="dialog-backdrop" id="error-dialog" role="dialog" aria-modal="true">
     <div class="dialog">
       <div id="error-dialog-body"></div>
-      <p style="margin-top:1rem"><button type="button" class="btn primary" data-close>Cerrar</button></p>
+      <p style="margin-top:1rem"><button type="button" class="btn primary" data-close data-i18n="close">Cerrar</button></p>
     </div>
   </div>
+  <script src="../assets/js/data.js?v=1.3.1"></script>
+  <script src="../assets/js/data-en.js?v=1.3.1"></script>
+  <script src="../assets/js/i18n.js?v=1.3.1"></script>
+  <script src="../assets/js/progress.js?v=1.3.1"></script>
+  <script src="../assets/js/search.js?v=1.3.1"></script>
+  <script src="../assets/js/simulator.js?v=1.3.1"></script>
+  <script src="../assets/js/manual.js?v=1.3.1"></script>
 
-  <script src="../assets/js/data.js"></script>
-  <script src="../assets/js/progress.js"></script>
-  <script src="../assets/js/search.js"></script>
-  <script src="../assets/js/simulator.js"></script>
-  <script src="../assets/js/manual.js"></script>
     <script>
     document.addEventListener("DOMContentLoaded", function () {
       var flow = document.getElementById("role-flow");

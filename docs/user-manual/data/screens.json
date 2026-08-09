@@ -166,5 +166,19 @@
     "route": "#/alert-center → Operaciones",
     "module": "Alert Center",
     "objective": "Telemetría de cola, mensajes, DLQ, reintentos y exportación CSV."
+  },
+  {
+    "id": "suppliers",
+    "name": "Supplier Management",
+    "route": "#/suppliers",
+    "module": "Suppliers",
+    "objective": "Expediente proveedor, documentos, evaluaciones, homologación y alertas de vencimiento."
+  },
+  {
+    "id": "supplier-portal",
+    "name": "Supplier Portal",
+    "route": "#/supplier-portal",
+    "module": "Suppliers",
+    "objective": "Portal colaborativo para proveedores: documentos, homologación y respuestas."
   }
 ]

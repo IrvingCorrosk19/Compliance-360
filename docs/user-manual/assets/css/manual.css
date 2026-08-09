@@ -164,3 +164,7 @@ a { color: var(--brand-2); }
 .section-title { margin: 1.75rem 0 .6rem; font-size: 1.35rem; }
 .tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin:.75rem 0; }
 .tabs button[aria-selected="true"] { background: var(--brand); color:#04111f; border-color: transparent; font-weight:700; }
+button[data-lang-set].primary { background: var(--brand); color:#04111f; border-color: transparent; font-weight:700; }
+.test-creds { margin: .35rem 0; font-size: .92rem; }
+.test-creds code { user-select: all; background: rgba(14,165,233,.12); padding: .1rem .35rem; border-radius: .35rem; }
+.test-creds-block { margin-top: .75rem; padding-top: .75rem; border-top: 1px dashed var(--line); }

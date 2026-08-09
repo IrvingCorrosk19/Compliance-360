@@ -1,6 +1,7 @@
 /* Auto-generated — facts from RoleCatalog, Alert Center, regulatory-affairs.js, security docs */
 window.C360_MANUAL = window.C360_MANUAL || {};
-window.C360_MANUAL.data = {
+window.C360_MANUAL.dataByLang = window.C360_MANUAL.dataByLang || {};
+window.C360_MANUAL.dataByLang.es = window.C360_MANUAL.data = {
   "roles": [
     {
       "id": "tenant-administrator",
@@ -49,7 +50,9 @@ window.C360_MANUAL.data = {
         "tac-logout",
         "tac-assign-na"
       ],
-      "file": "tenant-administrator.html"
+      "file": "tenant-administrator.html",
+      "testUser": "irvingcorrosk19@gmail.com",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "notification-administrator",
@@ -98,7 +101,9 @@ window.C360_MANUAL.data = {
         "na-operations",
         "na-sod-storage"
       ],
-      "file": "notification-administrator.html"
+      "file": "notification-administrator.html",
+      "testUser": "notifications@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-administrator",
@@ -144,7 +149,9 @@ window.C360_MANUAL.data = {
         "adm-sod-view",
         "adm-inbox"
       ],
-      "file": "regulatory-administrator.html"
+      "file": "regulatory-administrator.html",
+      "testUser": "ra.admin@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-manager",
@@ -188,7 +195,9 @@ window.C360_MANUAL.data = {
         "mgr-breakglass",
         "mgr-inbox"
       ],
-      "file": "regulatory-manager.html"
+      "file": "regulatory-manager.html",
+      "testUser": "ra.mgr@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-specialist",
@@ -235,7 +244,9 @@ window.C360_MANUAL.data = {
         "spec-fix-return",
         "spec-inbox"
       ],
-      "file": "regulatory-specialist.html"
+      "file": "regulatory-specialist.html",
+      "testUser": "ra.spec@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-reviewer",
@@ -275,7 +286,9 @@ window.C360_MANUAL.data = {
         "rev-return",
         "rev-inbox"
       ],
-      "file": "regulatory-reviewer.html"
+      "file": "regulatory-reviewer.html",
+      "testUser": "ra.rev@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-approver",
@@ -312,7 +325,9 @@ window.C360_MANUAL.data = {
         "appr-why-no-submit",
         "appr-inbox"
       ],
-      "file": "regulatory-approver.html"
+      "file": "regulatory-approver.html",
+      "testUser": "ra.appr@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-submitter",
@@ -349,7 +364,9 @@ window.C360_MANUAL.data = {
         "sub-why-no-approve",
         "sub-inbox"
       ],
-      "file": "regulatory-submitter.html"
+      "file": "regulatory-submitter.html",
+      "testUser": "ra.sub@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "regulatory-viewer",
@@ -385,7 +402,9 @@ window.C360_MANUAL.data = {
         "view-no-edit",
         "view-inbox"
       ],
-      "file": "regulatory-viewer.html"
+      "file": "regulatory-viewer.html",
+      "testUser": "ra.view@cert.local",
+      "testPassword": "OwnerStart!2026"
     },
     {
       "id": "quality-manager",
@@ -423,7 +442,53 @@ window.C360_MANUAL.data = {
         "qm-audit",
         "qm-inbox"
       ],
-      "file": "quality-manager.html"
+      "file": "quality-manager.html",
+      "testUser": "ra.qm@cert.local",
+      "testPassword": "OwnerStart!2026"
+    },
+    {
+      "id": "supplier-manager",
+      "name": "Supplier Manager",
+      "short": "SUP",
+      "color": "#f97316",
+      "icon": "truck",
+      "purpose": "Gestiona proveedores: expediente, documentos, evaluaciones, homologación y alertas de vencimiento. No opera expedientes regulatorios ni configura Alert Center.",
+      "can": [
+        "Abrir Supplier Management (#/suppliers) con SUPPLIER.READ",
+        "Crear proveedores (razón social, RUC/tax ID, país) — SUPPLIER.CREATE",
+        "Actualizar proveedores, suspender y rechazar documentos — SUPPLIER.UPDATE",
+        "Validar documentos y homologar proveedores — SUPPLIER.APPROVE",
+        "Consultar documentos controlados y reportes (DOCUMENT.READ / REPORT.READ)",
+        "Ver Audit Trail (AUDIT.READ)",
+        "Abrir Supplier Portal (#/supplier-portal) para colaboración con el proveedor"
+      ],
+      "cannot": [
+        "Preparar, revisar, aprobar o someter expedientes regulatorios (módulo RA)",
+        "Aprobar CAPA/documentos QMS como Quality Manager",
+        "Configurar providers SMTP de Alert Center (eso es Notification Administrator; «Proveedores» del canal ≠ Supplier Management)",
+        "Administrar Storage / usuarios del tenant"
+      ],
+      "flowStage": "QMS · ciclo de vida del proveedor (alta → docs → evaluación → homologación)",
+      "receives": "Solicitudes de alta/evaluación de proveedores y documentos a validar.",
+      "delivers": "Proveedor registrado, documentado, evaluado y homologado (o suspendido) con trazabilidad en Audit Trail.",
+      "screens": [
+        "login",
+        "suppliers",
+        "supplier-portal",
+        "audit-trail"
+      ],
+      "tutorials": [
+        "sup-login",
+        "sup-open",
+        "sup-create",
+        "sup-lifecycle",
+        "sup-portal",
+        "sup-vs-na",
+        "sup-audit"
+      ],
+      "file": "supplier-manager.html",
+      "testUser": "supplier@cert.local",
+      "testPassword": "OwnerStart!2026"
     }
   ],
   "screens": [
@@ -594,6 +659,20 @@ window.C360_MANUAL.data = {
       "route": "#/alert-center → Operaciones",
       "module": "Alert Center",
       "objective": "Telemetría de cola, mensajes, DLQ, reintentos y exportación CSV."
+    },
+    {
+      "id": "suppliers",
+      "name": "Supplier Management",
+      "route": "#/suppliers",
+      "module": "Suppliers",
+      "objective": "Expediente proveedor, documentos, evaluaciones, homologación y alertas de vencimiento."
+    },
+    {
+      "id": "supplier-portal",
+      "name": "Supplier Portal",
+      "route": "#/supplier-portal",
+      "module": "Suppliers",
+      "objective": "Portal colaborativo para proveedores: documentos, homologación y respuestas."
     }
   ],
   "fields": [
@@ -871,6 +950,51 @@ window.C360_MANUAL.data = {
       "type": "select",
       "hint": "SMTP, Microsoft365, SendGrid, Mailgun, Resend o SES.",
       "example": "Smtp"
+    },
+    {
+      "id": "supplier-legal-name",
+      "screen": "suppliers",
+      "label": "Razón social",
+      "tech": "legalName",
+      "type": "text",
+      "required": true,
+      "purpose": "Nombre legal del proveedor en el expediente de homologación.",
+      "example": "Proveedor Enterprise Demo S.A.",
+      "invalid": "(vacío)",
+      "max": 220,
+      "roles": [
+        "supplier-manager"
+      ]
+    },
+    {
+      "id": "supplier-tax-id",
+      "screen": "suppliers",
+      "label": "Identificación fiscal",
+      "tech": "taxIdentifier",
+      "type": "text",
+      "required": true,
+      "purpose": "RUC / NIT / tax ID del proveedor. Debe ser único en el tenant.",
+      "example": "RUC-1551234567-2-2026",
+      "invalid": "(vacío) o duplicado",
+      "max": 80,
+      "roles": [
+        "supplier-manager"
+      ]
+    },
+    {
+      "id": "supplier-country",
+      "screen": "suppliers",
+      "label": "País",
+      "tech": "countryCode",
+      "type": "text",
+      "required": false,
+      "purpose": "Código ISO de 2 letras del país del proveedor.",
+      "example": "PA",
+      "invalid": "más de 2 caracteres",
+      "max": 2,
+      "roles": [
+        "supplier-manager"
+      ]
     }
   ],
   "buttons": [
@@ -1192,6 +1316,29 @@ window.C360_MANUAL.data = {
       ],
       "perm": "NOTIFICATION.READ / MANAGE",
       "result": "Descarga CSV operativo"
+    },
+    {
+      "id": "supplier-create",
+      "screen": "suppliers",
+      "label": "Crear registro real",
+      "action": "POST /tenants/{tenant}/suppliers",
+      "roles": [
+        "supplier-manager"
+      ],
+      "perm": "SUPPLIER.CREATE",
+      "pre": "Razón social + identificación fiscal",
+      "result": "Proveedor listado en Supplier Management"
+    },
+    {
+      "id": "supplier-open-module",
+      "screen": "suppliers",
+      "label": "Nav · Suppliers",
+      "action": "Navegar a #/suppliers",
+      "roles": [
+        "supplier-manager"
+      ],
+      "perm": "SUPPLIER.READ",
+      "result": "Abre el módulo Supplier Management"
     }
   ],
   "workflow": {
@@ -1591,7 +1738,31 @@ window.C360_MANUAL.data = {
         "audit-trail"
       ],
       "roles": [
-        "quality-manager"
+        "quality-manager",
+        "supplier-manager"
+      ]
+    },
+    {
+      "term": "Supplier Management",
+      "def": "Módulo QMS para expediente de proveedores, documentos, evaluaciones y homologación. Ruta #/suppliers. No es el Provider Center de Alert Center.",
+      "example": "#/suppliers",
+      "screens": [
+        "suppliers",
+        "supplier-portal"
+      ],
+      "roles": [
+        "supplier-manager"
+      ]
+    },
+    {
+      "term": "Homologación de proveedor",
+      "def": "Aprobación formal del proveedor tras validar documentos y evaluación (SUPPLIER.APPROVE).",
+      "example": "Estado Homologated",
+      "screens": [
+        "suppliers"
+      ],
+      "roles": [
+        "supplier-manager"
       ]
     },
     {
@@ -1771,6 +1942,20 @@ window.C360_MANUAL.data = {
       "why": "Storage Administrator y Notification Administrator están segregados (SoD).",
       "fix": "Asigne roles distintos; no combine administración de storage y SMTP en la misma persona si la política lo prohíbe.",
       "who": "Tenant Administrator"
+    },
+    {
+      "id": "supplier-no-menu",
+      "title": "No veo el menú Suppliers",
+      "why": "Falta el rol Supplier Manager o el permiso SUPPLIER.READ en el JWT.",
+      "fix": "Pida al Tenant Administrator que le asigne el rol Supplier Manager y vuelva a iniciar sesión.",
+      "who": "Tenant Administrator"
+    },
+    {
+      "id": "supplier-vs-na",
+      "title": "Confundí Proveedores de Alert Center con Suppliers",
+      "why": "Alert Center → Proveedores configura SMTP/SendGrid (canal de correo). Supplier Management (#/suppliers) gestiona proveedores de negocio.",
+      "fix": "Use #/suppliers con rol Supplier Manager. Para SMTP use Notification Administrator.",
+      "who": "Supplier Manager / Notification Administrator"
     }
   ],
   "tutorials": {
@@ -2449,11 +2634,90 @@ window.C360_MANUAL.data = {
       ],
       "result": "Segregación canal vs almacenamiento",
       "next": "—"
+    },
+    "sup-login": {
+      "title": "Iniciar sesión como Supplier Manager",
+      "role": "supplier-manager",
+      "steps": [
+        "Abra http://localhost:5272 → #/login",
+        "Use un usuario con rol Supplier Manager",
+        "Complete el login y verifique el tenant en el sidebar"
+      ],
+      "result": "Sesión activa con permisos SUPPLIER.*",
+      "next": "Abrir Supplier Management"
+    },
+    "sup-open": {
+      "title": "Abrir Supplier Management",
+      "role": "supplier-manager",
+      "steps": [
+        "En el menú lateral busque Suppliers",
+        "Abra #/suppliers",
+        "Revise columnas: razón social, tax ID, estado, score"
+      ],
+      "result": "Módulo de proveedores visible",
+      "next": "Crear proveedor"
+    },
+    "sup-create": {
+      "title": "Crear un proveedor",
+      "role": "supplier-manager",
+      "steps": [
+        "En #/suppliers complete Razón social e Identificación fiscal",
+        "Opcional: País (ej. PA)",
+        "Presione «Crear registro real»",
+        "Confirme que el proveedor aparece en el listado"
+      ],
+      "result": "Proveedor creado vía POST /suppliers",
+      "next": "Ciclo Register → Homologate"
+    },
+    "sup-lifecycle": {
+      "title": "Ciclo Register → Validate → Evaluate → Homologate",
+      "role": "supplier-manager",
+      "steps": [
+        "Registre el proveedor (SUPPLIER.CREATE)",
+        "Adjunte/valide documentos (SUPPLIER.UPDATE / APPROVE)",
+        "Ejecute evaluación y registre score",
+        "Homologue o suspenda según resultado"
+      ],
+      "result": "Expediente proveedor actualizado",
+      "next": "Supplier Portal"
+    },
+    "sup-portal": {
+      "title": "Usar Supplier Portal",
+      "role": "supplier-manager",
+      "steps": [
+        "Abra #/supplier-portal desde el menú",
+        "Revise ítems de colaboración / documentos pendientes",
+        "No confunda este portal con #/customer-portal"
+      ],
+      "result": "Canal de colaboración con el proveedor",
+      "next": "Audit Trail"
+    },
+    "sup-vs-na": {
+      "title": "No confundir con Alert Center Proveedores",
+      "role": "supplier-manager",
+      "steps": [
+        "Supplier Management = proveedores de negocio (#/suppliers)",
+        "Alert Center → Proveedores = SMTP/SendGrid (Notification Administrator)",
+        "Si necesita correo, pida configuración al Notification Administrator"
+      ],
+      "result": "Roles y pantallas diferenciados",
+      "next": "—"
+    },
+    "sup-audit": {
+      "title": "Verificar en Audit Trail",
+      "role": "supplier-manager",
+      "steps": [
+        "Abra #/audit-trail",
+        "Busque eventos relacionados con suppliers",
+        "Conserve evidencia de altas y homologaciones"
+      ],
+      "result": "Trazabilidad del ciclo de proveedores",
+      "next": "—"
     }
   },
   "appUrl": "http://localhost:5272",
   "raRoute": "#/regulatory",
   "loginRoute": "#/login",
-  "version": "1.1.0-alert-center",
+  "version": "1.3.1-test-users",
   "alertCenterRoute": "#/alert-center"
 };

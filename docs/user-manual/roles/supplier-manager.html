@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supplier Manager · Manual Compliance 360</title>
+  <link rel="stylesheet" href="../assets/css/manual.css" />
+  <link rel="stylesheet" href="../assets/css/light-theme.css" />
+  <link rel="stylesheet" href="../assets/css/dark-theme.css" />
+</head>
+<body data-theme="light">
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <header class="app-header">
+    <a class="brand-lockup" href="../index.html">
+      <div class="brand-mark">C360</div>
+      <div>
+        <div class="brand-title">Compliance 360</div>
+        <div class="brand-sub">Manual · Supplier Manager</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <span class="pill" style="--role-color:#f97316">SUP</span>
+      <span data-progress-role="supplier-manager">0%</span>
+            <button type="button" class="btn" data-lang-set="es" aria-pressed="true">ES</button>
+      <button type="button" class="btn" data-lang-set="en" aria-pressed="false">EN</button>
+<button type="button" class="btn" data-theme-set="light" data-i18n="theme_light">Claro</button>
+      <button type="button" class="btn" data-theme-set="dark" data-i18n="theme_dark">Oscuro</button>
+      <button type="button" class="btn" data-theme-set="system" data-i18n="theme_system">Sistema</button>
+      <a class="btn" href="../index.html" data-i18n="home">Inicio</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Capítulos">
+      <h3 data-i18n="chapters">Capítulos</h3>
+      <a href="#who" data-i18n="who">1. ¿Quién soy?</a>
+      <a href="#responsibility" data-i18n="responsibility">2. Responsabilidad</a>
+      <a href="#can" data-i18n="can_q">3. Qué puedo hacer</a>
+      <a href="#cannot" data-i18n="cannot_q">4. Qué no puedo</a>
+      <a href="#handoff" data-i18n="handoff">5–6. Recibo / Entrego</a>
+      <a href="#daily" data-i18n="daily">7. Flujo diario</a>
+      <a href="#screens" data-i18n="screens">8. Mis pantallas</a>
+      <a href="#tasks" data-i18n="tasks">9. Tareas frecuentes</a>
+      <a href="#common-errors" data-i18n="common_errors">10. Errores comunes</a>
+      <a href="#sim-ui" data-i18n="sim_ui">Pantalla simulada</a>
+      <a href="#tutorials" data-i18n="tutorials">Tutoriales</a>
+      <a href="#simulator-root" data-i18n="simulator">Simulador</a>
+      <a href="#role-checklist" data-i18n="checklist">Checklist</a>
+      <h3 data-i18n="real_access">Acceso real</h3>
+      <p class="muted" style="font-size:.8rem">App: http://localhost:5272<br/>Login: #/login<br/>Suppliers: #/suppliers<br/>Portal: #/supplier-portal</p>
+    </nav>
+    <main id="main" class="main">
+      <section id="who" class="card">
+        <div class="pill" style="--role-color:#f97316">SUP</div>
+        <h1>Supplier Manager</h1>
+        <p class="lead">Gestiona proveedores: expediente, documentos, evaluaciones, homologación y alertas de vencimiento. No opera expedientes regulatorios ni configura Alert Center.</p>
+        <p class="muted">Progreso de este rol: <strong data-progress-role="supplier-manager">0%</strong></p>
+        <div class="progress-ring"><span></span></div>
+      </section>
+
+      <h2 class="section-title" id="responsibility" data-i18n="responsibility_q">¿Cuál es mi responsabilidad?</h2>
+      <div class="card">
+        <p>Usted opera el ciclo QMS de proveedores: <strong>alta → documentos → evaluación → homologación / suspensión</strong>.</p>
+        <p class="muted"><strong>No confunda</strong> Supplier Management (<code>#/suppliers</code>) con «Proveedores» del Alert Center (SMTP/SendGrid): eso es del <a href="notification-administrator.html">Notification Administrator</a>.</p>
+        <div class="flow" id="role-flow"></div>
+      </div>
+
+      <h2 class="section-title" id="can" data-i18n="can_section">¿Qué puedo hacer?</h2>
+      <div class="card"><ul class="list-tight">
+        <li>Abrir Supplier Management (<code>#/suppliers</code>) con <code>SUPPLIER.READ</code></li>
+        <li>Crear proveedores (razón social, RUC/tax ID, país) — <code>SUPPLIER.CREATE</code></li>
+        <li>Actualizar proveedores, suspender y rechazar documentos — <code>SUPPLIER.UPDATE</code></li>
+        <li>Validar documentos y homologar proveedores — <code>SUPPLIER.APPROVE</code></li>
+        <li>Consultar documentos controlados y reportes (<code>DOCUMENT.READ</code> / <code>REPORT.READ</code>)</li>
+        <li>Ver Audit Trail (<code>AUDIT.READ</code>)</li>
+        <li>Abrir Supplier Portal (<code>#/supplier-portal</code>) para colaboración</li>
+      </ul></div>
+
+      <h2 class="section-title" id="cannot" data-i18n="cannot_section">¿Qué no puedo hacer?</h2>
+      <div class="card"><ul class="list-tight">
+        <li>Preparar, revisar, aprobar o someter expedientes regulatorios (módulo RA)</li>
+        <li>Aprobar CAPA/documentos QMS como Quality Manager</li>
+        <li>Configurar providers SMTP de Alert Center (Notification Administrator)</li>
+        <li>Administrar Storage / usuarios del tenant</li>
+      </ul>
+      <p class="muted">Si el menú <strong>Suppliers</strong> no aparece, falta el rol o el permiso <code>SUPPLIER.READ</code>. Solicítelo al Tenant Administrator.</p></div>
+
+      <h2 class="section-title" id="handoff" data-i18n="handoff_q">¿Qué recibo y qué entrego?</h2>
+      <div class="card">
+        <p><strong>Recibo:</strong> Solicitudes de alta/evaluación de proveedores y documentos a validar.</p>
+        <p><strong>Entrego:</strong> Proveedor registrado, documentado, evaluado y homologado (o suspendido) con trazabilidad en Audit Trail.</p>
+      </div>
+
+      <h2 class="section-title" id="daily" data-i18n="daily_q">Mi flujo de trabajo diario</h2>
+      <div class="card">
+        <ol>
+          <li>Inicie sesión en <code>http://localhost:5272</code> → <code>#/login</code>.</li>
+          <li>Abra el menú lateral → <strong>Suppliers</strong> → <code>#/suppliers</code>.</li>
+          <li>Revise el listado (razón social, identificación fiscal, estado, score).</li>
+          <li>Cree un proveedor nuevo o abra uno existente para documentos / evaluación / homologación.</li>
+          <li>Use <code>#/supplier-portal</code> cuando colabore con el proveedor externo.</li>
+          <li>Confirme cambios en <code>#/audit-trail</code> si necesita evidencia.</li>
+        </ol>
+      </div>
+
+      <h2 class="section-title" id="screens" data-i18n="screens_q">Mis pantallas</h2>
+      <div class="role-grid">
+        <article class="card"><h3>Inicio de sesión</h3><p class="muted"><code>#/login</code></p><p>Identificar usuario y obtener token JWT para el tenant.</p><p><strong>Cómo llegar:</strong> Menú → #/login</p></article>
+        <article class="card"><h3>Supplier Management</h3><p class="muted"><code>#/suppliers</code></p><p>Expediente proveedor, documentos, evaluaciones, homologación y alertas.</p><p><strong>Cómo llegar:</strong> Menú lateral → Suppliers</p></article>
+        <article class="card"><h3>Supplier Portal</h3><p class="muted"><code>#/supplier-portal</code></p><p>Portal colaborativo para proveedores, documentos y respuestas.</p><p><strong>Cómo llegar:</strong> Menú lateral → Supplier Portal</p></article>
+        <article class="card"><h3>Audit Trail</h3><p class="muted"><code>#/audit-trail</code></p><p>Consultar eventos de auditoría del tenant.</p><p><strong>Cómo llegar:</strong> Menú lateral → Audit Trail</p></article>
+      </div>
+
+      <h2 class="section-title" id="tasks" data-i18n="tasks_q">Tareas frecuentes y campos</h2>
+      <div class="card">
+        <h3>Campos que usará</h3>
+        <table class="table"><thead><tr><th>Campo</th><th>Obligatorio</th><th>Qué escribir</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Correo</td><td>Sí</td><td>Identifica al usuario en el tenant.</td><td><code>supplier.manager@cert.local</code></td></tr>
+          <tr><td>Contraseña</td><td>Sí</td><td>Autenticación.</td><td><code>(la asignada por TAC)</code></td></tr>
+          <tr><td>Razón social</td><td>Sí</td><td>Nombre legal del proveedor.</td><td><code>Proveedor Enterprise Demo S.A.</code></td></tr>
+          <tr><td>Identificación fiscal</td><td>Sí</td><td>RUC / tax ID único en el tenant.</td><td><code>RUC-1551234567-2-2026</code></td></tr>
+          <tr><td>País</td><td>No</td><td>Código ISO de 2 letras.</td><td><code>PA</code></td></tr>
+        </tbody></table>
+        <h3>Botones de su rol</h3>
+        <table class="table"><thead><tr><th>Botón</th><th>Resultado</th><th>Permiso</th></tr></thead>
+        <tbody>
+          <tr><td>Iniciar sesion / Completar login seguro</td><td>Token + redirección al dashboard</td><td>—</td></tr>
+          <tr><td>Nav · Suppliers</td><td>Abre #/suppliers</td><td>SUPPLIER.READ</td></tr>
+          <tr><td>Crear registro real</td><td>Proveedor creado vía API</td><td>SUPPLIER.CREATE</td></tr>
+        </tbody></table>
+      </div>
+
+      <h2 class="section-title" id="common-errors" data-i18n="errors_q">Errores comunes</h2>
+      <div class="card">
+        <p><button type="button" class="btn" data-error-id="supplier-no-menu">Simular: No veo el menú Suppliers</button></p>
+        <p><button type="button" class="btn" data-error-id="supplier-vs-na">Simular: Confundí Proveedores de Alert Center</button></p>
+        <p><button type="button" class="btn" data-error-id="session">Simular: Sesión expirada</button></p>
+      </div>
+
+      <h2 class="section-title" id="sim-ui" data-i18n="sim_recreated">Pantalla recreada (interactiva)</h2>
+      <div class="card">
+        <p>Réplica visual de Supplier Management. Haga clic en los marcadores numerados.</p>
+        <div class="sim-shell" style="position:relative">
+          <aside class="sim-nav">
+            <div style="font-weight:700;margin-bottom:.5rem">C360 · QMS</div>
+            <button type="button">Dashboard</button>
+            <button type="button" class="active">Suppliers</button>
+            <button type="button">Supplier Portal</button>
+            <button type="button">Documents</button>
+            <button type="button">Audit Trail</button>
+          </aside>
+          <div class="sim-body" style="position:relative;min-height:320px">
+            <div class="sim-topbar">
+              <div><strong>Supplier Management</strong><div class="muted">Rol activo: Supplier Manager</div></div>
+              <span class="badge">Lab tenant</span>
+            </div>
+            <table class="table">
+              <thead><tr><th>Razón social</th><th>Tax ID</th><th>Estado</th><th>Score</th></tr></thead>
+              <tbody>
+                <tr><td>Proveedor Enterprise Demo S.A.</td><td>RUC-DEMO-001</td><td>Registered</td><td>—</td></tr>
+                <tr><td>Acme Supplies Latam</td><td>RUC-DEMO-002</td><td>Homologated</td><td>92</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:.75rem"><button type="button" class="btn primary">Crear registro real</button></p>
+
+      <button type="button" class="marker" style="top:70px;left:40px" tabindex="0" data-name="Menú Suppliers" data-what="Abre el módulo de gestión de proveedores" data-when="Tras login con SUPPLIER.READ" data-role="Supplier Manager" data-result="Lista proveedores del tenant" data-error="Sin menú = falta rol Supplier Manager" data-tip="Empiece siempre por #/suppliers">1</button>
+      <button type="button" class="marker" style="top:70px;right:80px" tabindex="0" data-name="Tenant / usuario" data-what="Muestra el contexto del tenant autenticado" data-when="Siempre tras login" data-role="Supplier Manager" data-result="Confirma el tenant correcto" data-error="Sesión expirada → #/login" data-tip="Verifique el tenant antes de crear proveedores">2</button>
+      <button type="button" class="marker" style="top:160px;left:280px" tabindex="0" data-name="Listado / alta" data-what="Tabla de proveedores y formulario de alta (razón social, tax ID, país)" data-when="En #/suppliers" data-role="Supplier Manager" data-result="Alta o consulta del expediente proveedor" data-error="Sin botón Crear = falta SUPPLIER.CREATE" data-tip="Ciclo: Register → Validate → Evaluate → Homologate">3</button>
+
+          </div>
+        </div>
+        <div class="panel" id="marker-panel" style="margin-top:1rem">
+          <p class="muted">Seleccione un marcador (1–3) para ver la explicación.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" data-i18n="tutorials_q">Tutoriales paso a paso</h2>
+      <div id="tutorials"></div>
+
+      <h2 class="section-title" data-i18n="sim_guided">Simulación guiada</h2>
+      <div id="simulator-root"></div>
+
+      <h2 class="section-title" data-i18n="checklist_q">Checklist de finalización</h2>
+      <div class="card checklist" id="role-checklist"></div>
+
+      <p class="footer-note">Fuente: RoleCatalog.cs (Supplier Manager), RbacCatalog SUPPLIER.*, app.js módulos suppliers / supplier-portal. No confundir con Alert Center Provider Center.</p>
+    </main>
+  </div>
+
+  <div class="dialog-backdrop" id="error-dialog" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div id="error-dialog-body"></div>
+      <p style="margin-top:1rem"><button type="button" class="btn primary" data-close data-i18n="close">Cerrar</button></p>
+    </div>
+  </div>
+  <script src="../assets/js/data.js?v=1.3.1"></script>
+  <script src="../assets/js/data-en.js?v=1.3.1"></script>
+  <script src="../assets/js/i18n.js?v=1.3.1"></script>
+  <script src="../assets/js/progress.js?v=1.3.1"></script>
+  <script src="../assets/js/search.js?v=1.3.1"></script>
+  <script src="../assets/js/simulator.js?v=1.3.1"></script>
+  <script src="../assets/js/manual.js?v=1.3.1"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var flow = document.getElementById("role-flow");
+      if (flow) {
+        var steps = [
+          "Alta proveedor",
+          "Documentos",
+          "Evaluación",
+          "Homologación",
+          "Alertas / vigencia"
+        ];
+        flow.innerHTML = steps.map(function (s, i) {
+          return '<span class="step current">' + s + '</span>' +
+            (i < steps.length - 1 ? '<span class="arrow">→</span>' : '');
+        }).join("");
+      }
+      window.C360_MANUAL.ui.initRolePage("supplier-manager");
+    });
+  </script>
+</body>
+</html>
