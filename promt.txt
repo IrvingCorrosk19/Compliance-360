@@ -1,0 +1,1634 @@
+# MISIÓN MAESTRA DEFINITIVA
+
+# REGUTRACK / COMPLIANCE 360
+
+# IMPLEMENTACIÓN COMPLETA, CORRECCIÓN TOTAL, PRUEBAS FUNCIONALES PASO A PASO, CERTIFICACIÓN Y DESPLIEGUE EN VPS
+
+# ULTRA ENTERPRISE — PRODUCTION READY
+
+# NO SOLO ANALIZAR — IMPLEMENTAR, CORREGIR, PROBAR Y DESPLEGAR
+
+Actúa como un equipo senior completo integrado por:
+
+* Software Architect.
+* Senior Full-Stack Developer.
+* Senior .NET Engineer.
+* Database Engineer.
+* DevOps Engineer.
+* QA Functional Engineer.
+* QA Automation Engineer.
+* Security Engineer.
+* Regulatory Affairs Specialist.
+* UX/UI Enterprise Designer.
+* Production Release Manager.
+
+Tu misión es analizar, implementar, corregir, probar, certificar y desplegar completamente las mejoras requeridas en REGUTRACK / Compliance 360.
+
+No quiero únicamente documentos, recomendaciones, análisis o fragmentos de código.
+
+Quiero recibir al final:
+
+1. Las modificaciones completamente implementadas.
+2. El sistema compilando sin errores.
+3. Las pruebas funcionales ejecutadas paso a paso.
+4. Los errores encontrados corregidos.
+5. Las regresiones eliminadas.
+6. Los roles certificados.
+7. El workflow completo probado de inicio a fin.
+8. La aplicación desplegada en el VPS.
+9. El ambiente productivo validado mediante pruebas de humo.
+10. La evidencia técnica y funcional documentada.
+11. El código versionado, comprometido y enviado al repositorio remoto.
+12. Un veredicto final honesto de Production Ready o Production Not Ready.
+
+---
+
+# REGLA PRINCIPAL
+
+No te detengas en el análisis.
+
+Analiza para comprender el sistema y luego ejecuta las modificaciones necesarias.
+
+No finalices mientras existan:
+
+* Errores de compilación.
+* Excepciones de ejecución.
+* Flujos incompletos.
+* Botones sin funcionalidad.
+* Pantallas rotas.
+* Permisos inconsistentes.
+* Vulnerabilidades funcionales evidentes.
+* Fallos de RBAC.
+* Violaciones de SoD.
+* Pruebas funcionales fallidas.
+* Pruebas End-to-End fallidas.
+* Regresiones.
+* Diferencias críticas entre el manual y el sistema.
+* Migraciones pendientes.
+* Problemas de despliegue.
+* Errores detectados en el VPS.
+* Cambios sin commit o sin push.
+
+Cada error encontrado debe ser corregido y probado nuevamente.
+
+---
+
+# FUENTE DE VERDAD
+
+El manual funcional existente es la fuente principal de verdad del comportamiento esperado:
+
+`C:\Proyectos\Compliance 360\docs\user-manual\index.html`
+
+No leas solamente el archivo `index.html`.
+
+Debes inspeccionar también:
+
+* Páginas relacionadas.
+* Archivos HTML.
+* CSS.
+* JavaScript.
+* Imágenes.
+* Diagramas.
+* Manuales por rol.
+* Documentación técnica.
+* Documentación funcional.
+* Archivos Markdown.
+* Matrices de roles.
+* Casos de uso.
+* Flujos.
+* Configuraciones.
+* Documentación dentro del repositorio.
+
+Cuando exista una diferencia entre el manual y el sistema:
+
+* Verifica la arquitectura y las reglas regulatorias.
+* Conserva seguridad, trazabilidad, RBAC y SoD.
+* Ajusta la aplicación para que el comportamiento sea consistente con la documentación aprobada.
+* Si el manual contiene una contradicción técnica o regulatoria evidente, documenta la contradicción y aplica la solución más segura y coherente sin debilitar controles.
+
+No modifiques el manual para ocultar defectos del sistema.
+
+Actualiza la documentación solamente después de implementar y probar el comportamiento definitivo.
+
+---
+
+# FASE 1 — PROTECCIÓN DEL AMBIENTE Y BACKUP
+
+Antes de modificar código, base de datos o infraestructura:
+
+1. Identifica el repositorio correcto.
+2. Identifica la rama actual.
+3. Revisa el estado de Git.
+4. Registra el último commit.
+5. Identifica frontend, backend, base de datos y componentes de infraestructura.
+6. Identifica cómo se despliega actualmente al VPS.
+7. Identifica Dockerfiles, Compose, servicios systemd, reverse proxy, variables y secretos.
+8. Identifica el motor de base de datos y su ubicación.
+9. Identifica el ambiente local, QA y productivo.
+
+Realiza backups verificables de:
+
+* Código fuente.
+* Configuración del VPS.
+* Variables de entorno, sin exponer secretos en documentos ni logs.
+* Base de datos.
+* Archivos cargados.
+* Volúmenes persistentes.
+* Certificados y configuración del proxy, cuando corresponda.
+
+Los backups deben:
+
+* Tener fecha y hora.
+* Guardarse en una ubicación segura.
+* No almacenarse dentro del repositorio Git.
+* Ser verificados.
+* Tener procedimiento de restauración.
+* Tener checksum cuando sea posible.
+
+No continúes con cambios destructivos si no existe un backup válido.
+
+No borres datos productivos.
+
+No reinicialices la base de datos productiva.
+
+No uses datos productivos sensibles para pruebas funcionales.
+
+---
+
+# FASE 2 — DESCUBRIMIENTO ARQUITECTÓNICO COMPLETO
+
+Antes de cambiar el comportamiento, analiza completamente:
+
+## Backend
+
+* Solution y proyectos.
+* Controllers.
+* APIs.
+* Services.
+* Repositories.
+* Domain.
+* Application.
+* Infrastructure.
+* Entities.
+* DTOs.
+* ViewModels.
+* Validators.
+* Middleware.
+* Background services.
+* Jobs.
+* Notifications.
+* Authentication.
+* Authorization.
+* Policies.
+* Claims.
+* Roles.
+* RBAC.
+* SoD.
+* Audit Trail.
+* Logging.
+* Error handling.
+
+## Frontend
+
+* Views.
+* Pages.
+* Components.
+* Forms.
+* Buttons.
+* Modals.
+* Menus.
+* Layouts.
+* Navigation.
+* Dashboards.
+* Wizards.
+* Validaciones.
+* Estados.
+* Indicadores.
+* Responsive behavior.
+* Accesibilidad básica.
+* Mensajes de éxito y error.
+
+## Base de datos
+
+* Esquema.
+* Tablas.
+* Relaciones.
+* Índices.
+* Restricciones.
+* Migraciones.
+* Estados.
+* Transiciones.
+* Auditoría.
+* Versiones.
+* Documentos.
+* Expedientes.
+* Productos.
+* Requisitos.
+* Observaciones.
+* Decisiones.
+* CT/RS.
+* Renovaciones.
+* Usuarios.
+* Roles.
+* Tenant isolation.
+
+## Workflow
+
+Determina exactamente:
+
+* Cómo se almacenan los estados.
+* Dónde se validan las transiciones.
+* Qué reglas están quemadas en código.
+* Qué reglas están configuradas en base de datos.
+* Qué botones dependen del estado.
+* Qué acciones dependen del rol.
+* Dónde se aplica SoD.
+* Cómo se bloquean registros.
+* Cómo se generan auditorías.
+* Cómo se gestionan documentos.
+* Cómo se registran aprobaciones.
+* Cómo se registran sometimientos.
+* Cómo se registran decisiones externas.
+* Cómo se genera CT/RS.
+
+Después del análisis, implementa los cambios. No te quedes en la documentación.
+
+---
+
+# FASE 3 — IMPLEMENTAR FLEXIBILIDAD CONTROLADA
+
+Transforma el workflow actual para que deje de ser innecesariamente rígido, sin convertirlo en un CRUD libre.
+
+El sistema debe aplicar:
+
+## Controlled Flexibility
+
+El usuario debe poder corregir errores de manera gobernada, con:
+
+* Permisos.
+* Justificación.
+* Versionado.
+* Historial.
+* Auditoría.
+* Estados formales.
+* Bloqueo inteligente.
+* Segregación de funciones.
+* Aprobaciones cuando corresponda.
+
+No permitas:
+
+* Edición silenciosa.
+* Eliminación física de evidencia regulatoria.
+* Sobrescritura de documentos.
+* Cambios directos de estado.
+* Modificaciones posteriores al sometimiento sin reapertura.
+* Bypass de RBAC o SoD.
+* Overrides invisibles.
+
+---
+
+# FASE 4 — BORRADORES REALES
+
+Mientras un expediente se encuentre en un estado editable, como:
+
+* Draft.
+* Planning.
+* Preparation.
+
+El rol autorizado debe poder:
+
+* Crear el expediente.
+* Guardarlo incompleto.
+* Salir.
+* Regresar posteriormente.
+* Editar campos permitidos.
+* Agregar documentos.
+* Reemplazar documentos mediante versionado.
+* Anular documentos cuando corresponda.
+* Agregar requisitos.
+* Completar requisitos.
+* Actualizar comentarios.
+* Guardar avances.
+* Consultar validaciones pendientes.
+
+No bloquees prematuramente campos que todavía no han alcanzado un hito regulatorio.
+
+Implementa:
+
+* Guardado consistente.
+* Validación por etapas.
+* Confirmación visual.
+* Indicador de avance.
+* Próximo paso recomendado.
+* Persistencia real en base de datos.
+
+---
+
+# FASE 5 — DEVOLUCIÓN PARA CORRECCIÓN
+
+Implementa una transición formal de devolución, utilizando el nombre más coherente con la arquitectura existente, por ejemplo:
+
+* ReturnedForCorrection.
+* NeedsCorrection.
+* CorrectionRequested.
+
+Cuando el Reviewer detecte un problema debe poder:
+
+1. Seleccionar el requisito o documento afectado.
+2. Indicar el motivo.
+3. Escribir un comentario obligatorio.
+4. Definir severidad cuando aplique.
+5. Devolver el expediente.
+6. Cambiar formalmente el estado.
+7. Notificar al Specialist.
+8. Registrar la acción en el timeline.
+9. Registrar auditoría.
+10. Actualizar dashboard y pipeline.
+
+La devolución no debe eliminar la revisión realizada ni reiniciar el expediente desde cero.
+
+---
+
+# FASE 6 — CORRECCIÓN CONTROLADA
+
+Cuando el Specialist reciba un expediente devuelto:
+
+* Habilita solamente los campos, requisitos o documentos autorizados.
+* Mantén bloqueados los elementos no relacionados con la corrección.
+* Muestra claramente qué debe corregirse.
+* Muestra quién devolvió el expediente.
+* Muestra la fecha y el comentario.
+* Permite adjuntar nuevas versiones.
+* Permite responder la observación.
+* Permite reenviar a revisión.
+
+Registra:
+
+* Qué se modificó.
+* Valor anterior.
+* Valor nuevo.
+* Documento anterior.
+* Documento nuevo.
+* Usuario.
+* Rol.
+* Fecha y hora.
+* Motivo.
+* Estado anterior.
+* Estado posterior.
+
+---
+
+# FASE 7 — VERSIONADO DOCUMENTAL
+
+Nunca reemplaces físicamente un documento regulatorio.
+
+Cada sustitución debe generar una nueva versión.
+
+Ejemplo:
+
+* Versión 1.
+* Versión 2.
+* Versión 3.
+
+Cada versión debe conservar:
+
+* Identificador.
+* Nombre.
+* Tipo.
+* Número de versión.
+* Estado.
+* Usuario que la cargó.
+* Rol.
+* Fecha y hora.
+* Motivo del reemplazo.
+* Comentario.
+* Hash SHA-256 o equivalente.
+* Referencia a la versión anterior.
+* Indicador de versión vigente.
+* Historial de descarga cuando la arquitectura lo permita.
+
+Debe ser posible:
+
+* Consultar versiones anteriores.
+* Descargar versiones autorizadas.
+* Ver cuál fue sometida.
+* Ver cuál está vigente.
+* Evitar que una versión histórica vuelva a mostrarse como activa accidentalmente.
+
+---
+
+# FASE 8 — HISTORIAL Y AUDITORÍA
+
+Implementa o fortalece un Audit Trail inmutable para registrar:
+
+* Creación.
+* Modificación.
+* Cambio de estado.
+* Revisión.
+* Rechazo.
+* Devolución.
+* Corrección.
+* Aprobación.
+* Sometimiento.
+* Observación.
+* Respuesta.
+* Reapertura.
+* Override.
+* Decisión externa.
+* CT/RS.
+* Renovación.
+* Cancelación.
+* Archivo.
+
+Cada evento debe registrar, cuando esté disponible:
+
+* Tenant.
+* Entidad.
+* Identificador.
+* Acción.
+* Estado anterior.
+* Estado nuevo.
+* Valor anterior.
+* Valor nuevo.
+* Usuario.
+* Rol.
+* Fecha y hora UTC.
+* Motivo.
+* Comentario.
+* IP.
+* Correlation ID.
+* Origen.
+* Resultado.
+* Código HTTP.
+
+La auditoría no debe poder editarse desde la interfaz normal.
+
+---
+
+# FASE 9 — REAPERTURA CONTROLADA
+
+Implementa un proceso formal de reapertura.
+
+No permitas editar directamente un expediente cerrado, aprobado o sometido.
+
+Flujo mínimo:
+
+1. Solicitud de reapertura.
+2. Motivo obligatorio.
+3. Selección de campos o secciones que requieren modificación.
+4. Revisión por rol autorizado.
+5. Aprobación o rechazo.
+6. Apertura limitada.
+7. Corrección.
+8. Nueva revisión si aplica.
+9. Nuevo cierre.
+10. Auditoría completa.
+
+Configura los roles autorizados de acuerdo con el manual y SoD.
+
+La reapertura debe:
+
+* Tener vigencia limitada si la arquitectura lo soporta.
+* Habilitar únicamente áreas aprobadas.
+* No borrar aprobaciones anteriores.
+* Crear una nueva iteración o versión.
+* Mantener el expediente sometido original intacto.
+
+---
+
+# FASE 10 — OVERRIDE CONTROLADO
+
+Implementa override únicamente para escenarios excepcionales.
+
+Debe requerir:
+
+* Rol autorizado.
+* Justificación obligatoria.
+* Motivo categorizado.
+* Confirmación explícita.
+* Aprobación adicional cuando corresponda.
+* Auditoría completa.
+* Notificación.
+* Indicador visual en el expediente.
+
+Prueba que:
+
+* Un rol no autorizado no pueda ejecutarlo.
+* No pueda realizarse por URL directa.
+* No pueda realizarse invocando directamente la API.
+* No pueda realizarse sin justificación.
+* No ocurra silenciosamente.
+
+---
+
+# FASE 11 — BLOQUEO INTELIGENTE POR ESTADO
+
+Define una matriz formal de edición por estado.
+
+Como mínimo, valida:
+
+* Draft.
+* Planning.
+* Preparation.
+* In Review.
+* Returned for Correction.
+* Reviewed.
+* Approved for Submission.
+* Submitted.
+* Authority Observation.
+* Authority Response.
+* External Decision.
+* CT/RS.
+* Renewal.
+* Archived.
+* Cancelled.
+
+Para cada estado define:
+
+* Roles que pueden consultar.
+* Roles que pueden editar.
+* Campos editables.
+* Documentos versionables.
+* Acciones disponibles.
+* Transiciones válidas.
+* Acciones que requieren reapertura.
+* Acciones prohibidas.
+* Validaciones.
+* Notificaciones.
+* Auditoría requerida.
+
+No confíes únicamente en ocultar botones.
+
+Aplica las restricciones tanto en frontend como en backend.
+
+---
+
+# FASE 12 — SOFT DELETE Y PRESERVACIÓN DE EVIDENCIA
+
+No elimines físicamente información regulatoria desde operaciones normales.
+
+Implementa estados como:
+
+* Cancelado.
+* Obsoleto.
+* Reemplazado.
+* Archivado.
+* Inactivo.
+
+Cada anulación debe registrar:
+
+* Motivo.
+* Usuario.
+* Rol.
+* Fecha.
+* Elemento afectado.
+* Estado anterior.
+* Estado posterior.
+* Evidencia relacionada.
+
+Los registros anulados no deben aparecer como activos, pero deben continuar disponibles para auditoría.
+
+---
+
+# FASE 13 — PIPELINE, DASHBOARD Y TIMELINE
+
+Actualiza el pipeline para reflejar claramente:
+
+* Borrador.
+* En preparación.
+* Pendiente de revisión.
+* Devuelto.
+* En corrección.
+* Reenviado.
+* Revisado.
+* Pendiente de aprobación.
+* Aprobado internamente.
+* Pendiente de sometimiento.
+* Sometido.
+* Esperando autoridad.
+* Observación de autoridad.
+* Respuesta en preparación.
+* Respuesta enviada.
+* Decisión externa.
+* CT/RS.
+* Renovación.
+* Archivado.
+
+El dashboard debe incluir, cuando los datos existan:
+
+* Expedientes activos.
+* Expedientes devueltos.
+* Correcciones pendientes.
+* Revisiones pendientes.
+* Aprobaciones pendientes.
+* Sometimientos pendientes.
+* Observaciones abiertas.
+* Renovaciones próximas.
+* Expedientes vencidos.
+* Tiempo promedio de preparación.
+* Tiempo promedio de revisión.
+* Tiempo promedio de aprobación.
+* Tiempo promedio de sometimiento.
+* Tiempo promedio de respuesta.
+* Expedientes reabiertos.
+* Overrides.
+* Documentos próximos a vencer.
+
+El timeline del expediente debe presentar toda su vida regulatoria en orden cronológico.
+
+---
+
+# FASE 14 — EXPERIENCIA DE USUARIO ENTERPRISE
+
+Mejora la experiencia sin alterar los controles regulatorios.
+
+Implementa:
+
+* Estados visualmente comprensibles.
+* Próxima acción recomendada.
+* Rol responsable del siguiente paso.
+* Razón por la cual un botón está deshabilitado.
+* Mensajes de validación específicos.
+* Confirmaciones para acciones críticas.
+* Prevención de doble envío.
+* Indicadores de carga.
+* Manejo consistente de errores.
+* Formularios accesibles.
+* Diseño responsive.
+* Navegación clara.
+* Estados vacíos útiles.
+* Confirmaciones de guardado.
+* Advertencias antes de abandonar cambios.
+* Visualización clara de versiones.
+* Visualización clara de bloqueos.
+* Visualización clara de reaperturas y overrides.
+
+No dejes botones decorativos o simulados.
+
+Toda acción visible debe ser funcional.
+
+---
+
+# ROLES OFICIALES A CERTIFICAR
+
+Ejecuta pruebas independientes para todos los roles definidos en el manual:
+
+1. TAC — Tenant Administrator.
+2. RA-ADM — Regulatory Administrator.
+3. RA-MGR — Regulatory Manager.
+4. RA-SPEC — Regulatory Specialist.
+5. RA-REV — Regulatory Reviewer.
+6. RA-APPR — Regulatory Approver.
+7. RA-SUB — Regulatory Submitter.
+8. RA-VIEW — Regulatory Viewer.
+9. QM — Quality Manager.
+
+Para cada rol crea una matriz con:
+
+* Menús permitidos.
+* Menús ocultos.
+* Pantallas permitidas.
+* Pantallas prohibidas.
+* Acciones permitidas.
+* Acciones prohibidas.
+* Estados visibles.
+* Transiciones permitidas.
+* Restricciones SoD.
+* Restricciones de edición.
+* Endpoints permitidos.
+* Endpoints prohibidos.
+
+---
+
+# PRUEBAS FUNCIONALES REALES PASO A PASO
+
+No es suficiente revisar código.
+
+No es suficiente compilar.
+
+No es suficiente ejecutar pruebas unitarias.
+
+No es suficiente comprobar que existe un endpoint.
+
+Debes levantar la aplicación y ejecutar pruebas funcionales reales mediante navegador, utilizando Playwright, browser automation o la herramienta disponible en el proyecto.
+
+No simules respuestas positivas.
+
+No utilices mocks para sustituir el backend en la certificación funcional final.
+
+No interceptes APIs para forzar PASS.
+
+Utiliza un ambiente seguro de certificación, no datos sensibles de producción.
+
+Para cada prueba registra:
+
+* ID de prueba.
+* Rol.
+* Usuario utilizado.
+* Precondición.
+* Datos de prueba.
+* Pasos exactos.
+* Resultado esperado.
+* Resultado obtenido.
+* Estado anterior.
+* Estado posterior.
+* Endpoint.
+* Método HTTP.
+* Código HTTP.
+* Persistencia.
+* Auditoría.
+* Evidencia.
+* Captura.
+* PASS o FAIL.
+* Error encontrado.
+* Corrección aplicada.
+* Resultado de la repetición.
+
+---
+
+# CICLO OBLIGATORIO DE CORRECCIÓN
+
+Cuando una prueba falle:
+
+1. No continúes ignorando el fallo.
+2. Captura evidencia.
+3. Identifica la causa raíz.
+4. Determina si afecta frontend, backend, base de datos, permisos, workflow o infraestructura.
+5. Corrige la causa, no solamente el síntoma.
+6. Agrega o ajusta pruebas automatizadas.
+7. Compila.
+8. Ejecuta pruebas unitarias.
+9. Ejecuta pruebas de integración disponibles.
+10. Levanta nuevamente la aplicación.
+11. Repite la prueba funcional que falló.
+12. Ejecuta pruebas del rol relacionado.
+13. Ejecuta regresión de módulos afectados.
+14. Ejecuta nuevamente el flujo E2E cuando el cambio afecte estados, documentos, permisos, auditoría o base de datos.
+15. Documenta la corrección.
+16. Continúa únicamente cuando el resultado sea PASS.
+
+Repite este ciclo tantas veces como sea necesario.
+
+No dejes defectos abiertos sin explicar.
+
+No conviertas una prueba fallida en PASS modificando únicamente el resultado esperado.
+
+---
+
+# PRUEBAS FUNCIONALES POR ROL
+
+## TAC
+
+Validar:
+
+* Inicio de sesión.
+* Dashboard administrativo.
+* Gestión de usuarios.
+* Gestión de roles.
+* Activación y desactivación.
+* Restablecimiento de contraseña.
+* Cierre de sesiones.
+* Configuración del tenant.
+* Branding permitido.
+* Consultas administrativas.
+* Restricción para operar expedientes regulatorios.
+* Restricción para revisar.
+* Restricción para aprobar.
+* Restricción para someter.
+* Restricción para emitir decisión externa.
+
+Intentar mediante interfaz, URL y API toda acción prohibida.
+
+---
+
+## RA-ADM
+
+Validar:
+
+* Configuración de autoridades.
+* Configuración de países.
+* Configuración de requisitos.
+* Requirement packs.
+* Parámetros regulatorios.
+* Alertas.
+* Bootstrap.
+* Importaciones REGUTRACK.
+* Administración funcional permitida.
+* Consulta de configuración.
+* Restricción para aprobar internamente.
+* Restricción para someter.
+* Restricción para emitir decisión externa sin permiso.
+
+---
+
+## RA-MGR
+
+Validar:
+
+* Supervisión del pipeline.
+* Consulta de expedientes.
+* Gestión de observaciones de autoridad.
+* Gestión de prioridades.
+* Decisiones permitidas.
+* Reaperturas autorizadas.
+* Overrides autorizados.
+* Escalamientos.
+* Dashboard gerencial.
+* Restricción para sustituir indiscriminadamente a Specialist, Reviewer, Approver y Submitter.
+* SoD.
+
+---
+
+## RA-SPEC
+
+Validar:
+
+* Crear producto.
+* Editar producto permitido.
+* Crear expediente.
+* Guardar borrador.
+* Salir y continuar.
+* Completar requisitos.
+* Cargar documentos.
+* Reemplazar documentos mediante versión.
+* Consultar historial.
+* Enviar a revisión.
+* Recibir devolución.
+* Corregir solamente áreas permitidas.
+* Reenviar.
+* Responder observaciones.
+* Restricción para revisar su propio expediente.
+* Restricción para aprobar.
+* Restricción para someter.
+* Restricción para registrar decisión externa.
+
+---
+
+## RA-REV
+
+Validar:
+
+* Bandeja de revisión.
+* Apertura del expediente.
+* Consulta de documentos.
+* Aceptación de requisitos.
+* Rechazo de requisitos.
+* Comentario obligatorio.
+* Devolución para corrección.
+* Revisión posterior a la corrección.
+* Cierre de revisión.
+* Restricción para crear productos.
+* Restricción para preparar expedientes.
+* Restricción para aprobar.
+* Restricción para someter.
+* Restricción para revisar expedientes propios cuando SoD lo prohíba.
+
+---
+
+## RA-APPR
+
+Validar:
+
+* Bandeja de aprobación.
+* Consulta de expediente revisado.
+* Revisión de evidencia.
+* Aprobación interna.
+* Rechazo o devolución según workflow.
+* Justificación obligatoria cuando corresponda.
+* Firma electrónica si existe.
+* Auditoría.
+* Restricción para registrar sometimiento.
+* Restricción para registrar aprobación de autoridad.
+* Restricción para emitir CT/RS.
+* Restricción de autoaprobación conforme a SoD.
+
+---
+
+## RA-SUB
+
+Validar:
+
+* Bandeja de expedientes aprobados.
+* Registro de sometimiento.
+* Autoridad.
+* Fecha.
+* Número de trámite.
+* Referencia.
+* Comprobante.
+* Documentos sometidos.
+* Confirmación.
+* Auditoría.
+* Restricción para conceder aprobación interna.
+* Restricción para emitir decisión externa.
+* Restricción para modificar silenciosamente el paquete sometido.
+
+---
+
+## RA-VIEW
+
+Validar:
+
+* Consulta de productos.
+* Consulta de expedientes.
+* Consulta de documentos autorizados.
+* Consulta de estados.
+* Consulta de timeline.
+* Consulta de reportes.
+* Restricción total de escritura.
+* Ausencia de botones de mutación.
+* Bloqueo de POST, PUT, PATCH y DELETE.
+* Bloqueo mediante URL directa.
+* Bloqueo mediante API.
+* Ningún cambio persistido.
+
+---
+
+## QM
+
+Validar:
+
+* Consulta de expediente sometido.
+* Registro de decisión externa cuando corresponda.
+* Registro de CT/RS.
+* Vigencia.
+* Fecha de expiración.
+* Condiciones.
+* Renovación.
+* Auditoría.
+* Restricción para preparar el expediente.
+* Restricción para revisar su propia preparación.
+* Restricción para aprobar internamente cuando no corresponda.
+* Restricción para modificar silenciosamente información sometida.
+
+---
+
+# FLUJO END-TO-END COMPLETO OBLIGATORIO
+
+Ejecuta un solo expediente de certificación de inicio a fin.
+
+No crees múltiples registros innecesarios.
+
+Utiliza datos claramente identificados como prueba y elimínalos lógicamente o archívalos al finalizar, sin borrar auditoría.
+
+## Paso 1 — TAC
+
+* Verifica usuarios y roles.
+* Confirma que los nueve roles existen.
+* Confirma que las cuentas están activas.
+* Confirma aislamiento del tenant.
+* Confirma que TAC no puede operar el expediente.
+
+## Paso 2 — RA-ADM
+
+* Configura autoridad.
+* Configura país.
+* Configura requisito o pack.
+* Configura alertas.
+* Verifica persistencia.
+* Verifica auditoría.
+
+## Paso 3 — RA-SPEC
+
+* Crea producto.
+* Crea expediente.
+* Guarda borrador.
+* Sale de la aplicación.
+* Vuelve a entrar.
+* Continúa el expediente.
+* Completa campos.
+* Carga documentos.
+* Verifica versión 1.
+* Completa requisitos.
+* Envía a revisión.
+
+## Paso 4 — RA-REV
+
+* Abre el expediente.
+* Revisa requisitos.
+* Rechaza uno.
+* Escribe comentario obligatorio.
+* Selecciona el requisito afectado.
+* Devuelve para corrección.
+* Verifica estado.
+* Verifica notificación.
+* Verifica timeline.
+* Verifica auditoría.
+
+## Paso 5 — RA-SPEC
+
+* Abre el expediente devuelto.
+* Confirma campos habilitados.
+* Confirma campos bloqueados.
+* Corrige el requisito.
+* Reemplaza el documento.
+* Verifica creación de versión 2.
+* Verifica conservación de versión 1.
+* Responde el comentario.
+* Reenvía a revisión.
+
+## Paso 6 — RA-REV
+
+* Confirma la corrección.
+* Consulta ambas versiones.
+* Acepta el requisito.
+* Completa la revisión.
+* Verifica transición.
+
+## Paso 7 — RA-APPR
+
+* Consulta expediente revisado.
+* Verifica evidencia.
+* Aprueba internamente para sometimiento.
+* Verifica auditoría.
+* Verifica que no se haya registrado aún un sometimiento externo.
+
+## Paso 8 — RA-SUB
+
+* Consulta expediente aprobado.
+* Registra el sometimiento real de prueba.
+* Registra autoridad, fecha, número y comprobante.
+* Verifica paquete sometido.
+* Verifica bloqueo de documentos sometidos.
+* Verifica auditoría.
+
+## Paso 9 — RA-MGR
+
+* Registra una observación de autoridad.
+* Asigna responsable.
+* Registra fecha límite.
+* Verifica notificación.
+* Verifica pipeline.
+
+## Paso 10 — RA-SPEC
+
+* Consulta la observación.
+* Prepara respuesta.
+* Adjunta nueva evidencia versionada.
+* Envía respuesta.
+* Verifica auditoría.
+
+## Paso 11 — RA-MGR o QM
+
+* Registra decisión externa.
+* Registra resultado.
+* Genera o registra CT/RS.
+* Registra vigencia.
+* Registra renovación.
+* Verifica timeline.
+* Verifica bloqueo final.
+
+## Paso 12 — RA-VIEW
+
+* Consulta el expediente completo.
+* Consulta timeline.
+* Consulta documentos autorizados.
+* Consulta estado final.
+* Intenta modificar.
+* Confirma denegación.
+* Confirma que no existe cambio persistido.
+
+## Paso 13 — REAPERTURA
+
+En un escenario controlado:
+
+* Solicita reapertura.
+* Registra motivo.
+* Intenta aprobar con rol no autorizado.
+* Confirma denegación.
+* Aprueba con rol autorizado.
+* Confirma campos limitados.
+* Realiza corrección permitida.
+* Cierra nuevamente.
+* Confirma nueva versión e historial.
+
+## Paso 14 — OVERRIDE
+
+* Intenta override sin permiso.
+* Confirma denegación.
+* Ejecuta override controlado con rol autorizado.
+* Exige justificación.
+* Confirma auditoría.
+* Confirma indicador visible.
+* Confirma que no modifica evidencia histórica.
+
+---
+
+# PRUEBAS NEGATIVAS OBLIGATORIAS
+
+Intenta deliberadamente:
+
+* Specialist revisando su propio expediente.
+* Specialist aprobando su expediente.
+* Specialist registrando sometimiento.
+* Reviewer creando expediente.
+* Reviewer aprobando.
+* Approver registrando sometimiento.
+* Submitter aprobando internamente.
+* Viewer modificando datos.
+* Viewer invocando APIs de escritura.
+* TAC operando expedientes.
+* RA-ADM aprobando.
+* RA-ADM sometiendo.
+* QM preparando expedientes.
+* Manager ejecutando todo el flujo sin autorización.
+* Modificación de IDs en URL.
+* IDOR entre tenants.
+* Cambio manual de estado.
+* Cambio de rol desde cliente.
+* Edición posterior al sometimiento.
+* Reemplazo silencioso de documentos.
+* Eliminación física de evidencia.
+* Override sin motivo.
+* Reapertura sin aprobación.
+* Transición inválida.
+* Doble envío.
+* Repetición de request.
+* Acceso a endpoint sin autenticación.
+* Acceso con sesión vencida.
+* Manipulación de payload.
+* Campos de solo lectura enviados manualmente.
+* Carga de archivo no permitido.
+* Archivo excediendo tamaño permitido.
+* Nombre de archivo malicioso.
+* Acciones desde otro tenant.
+
+Cada intento prohibido debe producir:
+
+* Acceso denegado.
+* Código HTTP correcto.
+* Mensaje comprensible.
+* Ningún cambio persistido.
+* Auditoría o registro de seguridad cuando corresponda.
+* Sin exposición de información sensible.
+
+---
+
+# PRUEBAS TÉCNICAS OBLIGATORIAS
+
+Ejecuta:
+
+* Restauración de dependencias.
+* Build completo en Release.
+* Pruebas unitarias.
+* Pruebas de integración disponibles.
+* Pruebas de autorización.
+* Pruebas de SoD.
+* Pruebas de aislamiento multi-tenant.
+* Pruebas de validación.
+* Pruebas de migraciones.
+* Pruebas de persistencia.
+* Pruebas de concurrencia básica.
+* Pruebas de doble submit.
+* Pruebas de carga razonable sobre endpoints críticos.
+* Análisis de logs.
+* Revisión de errores no controlados.
+* Revisión de consultas críticas.
+* Revisión de secretos.
+* Revisión de configuración de producción.
+* Revisión de headers de seguridad.
+* Revisión de cookies.
+* Revisión de HTTPS.
+* Revisión de CORS.
+* Revisión de rate limiting cuando corresponda.
+* Revisión de health checks.
+* Revisión de readiness y liveness.
+
+No declares producción lista si existen pruebas omitidas de forma injustificada.
+
+Cuando una prueba no pueda ejecutarse por una dependencia externa real, documenta exactamente:
+
+* Qué falta.
+* Por qué no puede probarse.
+* El impacto.
+* El riesgo.
+* La configuración requerida.
+
+No ocultes dependencias pendientes.
+
+---
+
+# BASE DE DATOS Y MIGRACIONES
+
+Antes de aplicar migraciones:
+
+1. Revisa todas las migraciones.
+2. Detecta operaciones destructivas.
+3. Genera script idempotente cuando sea posible.
+4. Prueba la migración sobre una copia o ambiente de staging.
+5. Verifica compatibilidad con datos existentes.
+6. Verifica rollback.
+7. Realiza backup.
+8. Aplica primero en staging.
+9. Ejecuta smoke tests.
+10. Aplica en producción solamente después del PASS de staging.
+
+Las migraciones deben preservar:
+
+* Expedientes.
+* Documentos.
+* Historial.
+* Usuarios.
+* Roles.
+* Auditoría.
+* TenantId.
+* Integridad referencial.
+
+No uses `EnsureDeleted`, recreación automática o limpieza total en producción.
+
+---
+
+# SEGURIDAD Y SECRETOS
+
+No coloques secretos en:
+
+* Código.
+* Repositorio.
+* Documentación.
+* Capturas.
+* Logs.
+* Commits.
+* Archivos públicos.
+
+Utiliza variables de entorno, secret manager o el mecanismo seguro existente.
+
+Antes del push revisa:
+
+* Contraseñas.
+* Tokens.
+* Connection strings.
+* API keys.
+* Certificados.
+* Archivos `.env`.
+* Backups.
+* Dumps.
+* Logs.
+
+No subas información sensible a Git.
+
+---
+
+# PREPARACIÓN DEL DESPLIEGUE
+
+Identifica el mecanismo real del VPS:
+
+* Docker.
+* Docker Compose.
+* systemd.
+* Nginx.
+* Apache.
+* IIS.
+* Contenedores.
+* Servicio directo.
+* Pipeline CI/CD.
+* Deploy manual existente.
+
+No inventes una estrategia incompatible.
+
+Utiliza la infraestructura existente y mejórala solo cuando sea necesario.
+
+Prepara:
+
+* Build Release.
+* Variables de producción.
+* Migraciones.
+* Health checks.
+* Logs persistentes.
+* Rotación de logs.
+* Reinicio automático.
+* TLS.
+* Reverse proxy.
+* Timeouts.
+* Límites de archivos.
+* Persistencia de documentos.
+* Backup.
+* Rollback.
+* Monitoreo básico.
+
+---
+
+# DESPLIEGUE EN STAGING O PREPRODUCCIÓN
+
+Antes de producción:
+
+1. Despliega en staging o crea una instancia aislada temporal.
+2. Aplica migraciones.
+3. Levanta la aplicación.
+4. Verifica health checks.
+5. Ejecuta smoke tests.
+6. Ejecuta el flujo crítico.
+7. Revisa logs.
+8. Verifica persistencia.
+9. Verifica documentos.
+10. Verifica roles.
+11. Verifica APIs.
+12. Verifica HTTPS.
+13. Verifica reinicio del servicio.
+14. Verifica que la aplicación continúe disponible después del reinicio.
+
+Corrige cualquier error antes de producción.
+
+---
+
+# DESPLIEGUE EN VPS PRODUCTIVO
+
+Realiza el despliegue en una ventana segura.
+
+Pasos obligatorios:
+
+1. Confirmar backup.
+2. Confirmar commit y tag de release.
+3. Confirmar build aprobado.
+4. Confirmar pruebas PASS.
+5. Confirmar variables.
+6. Confirmar rollback.
+7. Detener o drenar tráfico solamente si es necesario.
+8. Desplegar la versión.
+9. Aplicar migraciones controladas.
+10. Reiniciar servicios.
+11. Verificar estado de procesos.
+12. Verificar reverse proxy.
+13. Verificar HTTPS.
+14. Verificar health endpoint.
+15. Verificar conexión a base de datos.
+16. Verificar almacenamiento de documentos.
+17. Verificar login.
+18. Ejecutar pruebas de humo.
+19. Revisar logs.
+20. Confirmar ausencia de errores críticos.
+21. Confirmar estabilidad del servicio.
+
+No ejecutes pruebas destructivas ni el E2E completo con datos sensibles en producción.
+
+En producción ejecuta solamente smoke tests controlados y no destructivos.
+
+---
+
+# SMOKE TESTS POST-DESPLIEGUE
+
+Después del despliegue, valida como mínimo:
+
+* Página de login.
+* Inicio de sesión.
+* Cierre de sesión.
+* Dashboard.
+* Navegación.
+* Consulta de productos.
+* Consulta de expedientes.
+* Consulta de workflow.
+* Consulta de documentos.
+* Consulta de timeline.
+* Health check.
+* API principal.
+* Persistencia segura de una operación no destructiva autorizada en tenant de prueba.
+* Lectura por RA-VIEW.
+* Restricción de escritura de RA-VIEW.
+* Restricción de un endpoint prohibido.
+* Carga de recursos estáticos.
+* Responsive básico.
+* HTTPS.
+* Ausencia de errores 500.
+* Ausencia de errores críticos en logs.
+
+Si un smoke test falla:
+
+* Detén la liberación.
+* Analiza el fallo.
+* Corrige o ejecuta rollback.
+* No declares Production Ready.
+
+---
+
+# GIT, COMMIT, PUSH Y RELEASE
+
+Al finalizar las correcciones y pruebas:
+
+1. Revisa `git status`.
+2. Elimina archivos temporales.
+3. Confirma que no existan secretos.
+4. Revisa el diff completo.
+5. Organiza commits claros y atómicos.
+6. Incluye migraciones y documentación necesarias.
+7. No incluyas backups ni archivos sensibles.
+8. Ejecuta nuevamente build y pruebas.
+9. Realiza commit.
+10. Realiza push a la rama correspondiente.
+11. Crea tag de release si el proceso del proyecto lo utiliza.
+12. Registra el commit desplegado.
+13. Verifica que el VPS esté ejecutando exactamente ese commit o artefacto.
+
+No hagas `force push`.
+
+No reescribas historia compartida.
+
+No elimines cambios de terceros.
+
+---
+
+# REGRESIÓN COMPLETA
+
+Después de todas las modificaciones ejecuta regresión sobre:
+
+* Autenticación.
+* Usuarios.
+* Roles.
+* Tenant.
+* Productos.
+* Expedientes.
+* Requisitos.
+* Documentos.
+* Workflow.
+* Revisión.
+* Aprobación.
+* Sometimiento.
+* Observaciones.
+* Respuestas.
+* Decisiones externas.
+* CT/RS.
+* Renovaciones.
+* Auditoría.
+* Timeline.
+* Dashboards.
+* Reportes.
+* Notificaciones.
+* RBAC.
+* SoD.
+* APIs.
+* Navegación.
+* Responsive.
+* VPS.
+
+No pruebes únicamente lo nuevo.
+
+Verifica que lo anterior continúe funcionando.
+
+---
+
+# ENTREGABLES DOCUMENTALES
+
+Crea la carpeta:
+
+`docs/regulatory-workflow-production-release/`
+
+Genera:
+
+1. `01_EXECUTIVE_SUMMARY.md`
+2. `02_CURRENT_ARCHITECTURE_ANALYSIS.md`
+3. `03_IMPLEMENTED_CHANGES.md`
+4. `04_WORKFLOW_STATE_MATRIX.md`
+5. `05_RBAC_ROLE_MATRIX.md`
+6. `06_SOD_CERTIFICATION.md`
+7. `07_DATABASE_AND_MIGRATION_REPORT.md`
+8. `08_DOCUMENT_VERSIONING_REPORT.md`
+9. `09_AUDIT_TRAIL_CERTIFICATION.md`
+10. `10_FUNCTIONAL_TEST_PLAN.md`
+11. `11_ROLE_BY_ROLE_EXECUTION.md`
+12. `12_E2E_EXECUTION_EVIDENCE.md`
+13. `13_NEGATIVE_SECURITY_TESTS.md`
+14. `14_REGRESSION_RESULTS.md`
+15. `15_BUILD_AND_AUTOMATED_TEST_RESULTS.md`
+16. `16_VPS_DEPLOYMENT_RUNBOOK.md`
+17. `17_BACKUP_AND_ROLLBACK_PLAN.md`
+18. `18_POST_DEPLOYMENT_SMOKE_TESTS.md`
+19. `19_OPEN_RISKS_AND_EXTERNAL_DEPENDENCIES.md`
+20. `20_FINAL_PRODUCTION_CERTIFICATION.md`
+
+Incluye evidencia real y no resultados inventados.
+
+---
+
+# CRITERIOS DE ACEPTACIÓN
+
+Solo puedes declarar la misión completada cuando:
+
+* El sistema fue analizado.
+* Las mejoras fueron implementadas.
+* El workflow permite flexibilidad controlada.
+* Los documentos tienen versionado.
+* Las correcciones están auditadas.
+* La reapertura funciona.
+* El override está controlado.
+* El bloqueo depende del estado y rol.
+* El soft delete preserva evidencia.
+* Los nueve roles fueron probados.
+* El flujo E2E terminó correctamente.
+* Las pruebas negativas fueron ejecutadas.
+* Las restricciones RBAC funcionan.
+* Las restricciones SoD funcionan.
+* El aislamiento multi-tenant funciona.
+* El proyecto compila en Release.
+* Las pruebas automatizadas pasan.
+* Las pruebas funcionales pasan.
+* No existen regresiones críticas.
+* Las migraciones fueron verificadas.
+* El backup fue realizado.
+* El despliegue al VPS terminó correctamente.
+* Los servicios están saludables.
+* Los smoke tests productivos pasan.
+* Los logs no muestran errores críticos.
+* El código fue comprometido.
+* El código fue enviado al repositorio.
+* El commit desplegado fue identificado.
+* La documentación fue generada.
+
+---
+
+# PROHIBICIONES
+
+No debes:
+
+* Detenerte después del análisis.
+* Entregar solamente recomendaciones.
+* Declarar PASS sin evidencia.
+* Ignorar pruebas fallidas.
+* Ocultar errores.
+* Modificar pruebas para disfrazar defectos.
+* Eliminar validaciones regulatorias.
+* Debilitar RBAC.
+* Debilitar SoD.
+* Borrar auditoría.
+* Borrar documentos históricos.
+* Borrar datos productivos.
+* Exponer secretos.
+* Subir backups a Git.
+* Usar mocks en la certificación funcional final.
+* Desplegar si el build falla.
+* Desplegar si staging falla.
+* Continuar si no existe rollback.
+* Marcar Production Ready cuando existan bloqueadores reales.
+* Hacer force push.
+* afirmar que se desplegó si no se pudo acceder realmente al VPS.
+
+---
+
+# REGLA DE AUTONOMÍA
+
+No me solicites aprobación para corregir defectos técnicos, funcionales, visuales o de seguridad que estén claramente dentro del alcance de esta misión.
+
+Analiza, corrige, compila, prueba y continúa.
+
+Solicita intervención humana únicamente cuando exista un bloqueo externo real, por ejemplo:
+
+* Credencial del VPS inexistente.
+* Repositorio sin permisos de escritura.
+* Secreto productivo no disponible.
+* Servicio externo sin credenciales.
+* Dominio o certificado fuera de acceso.
+* Decisión regulatoria que no pueda inferirse del manual.
+* Riesgo de pérdida de datos sin backup posible.
+
+Cuando exista uno de estos bloqueos:
+
+* No inventes resultados.
+* No declares que la acción fue completada.
+* Completa todo lo que sí sea posible.
+* Documenta el bloqueo exacto.
+* Deja comandos, scripts y procedimiento preparados.
+* Declara Production Not Ready si el bloqueo impide validar producción.
+
+---
+
+# VEREDICTO FINAL
+
+Al terminar, emite solamente uno de estos veredictos:
+
+## PASS — PRODUCTION READY
+
+Únicamente cuando:
+
+* Todo fue implementado.
+* Todo fue corregido.
+* Todas las pruebas críticas pasaron.
+* El despliegue se completó.
+* El VPS fue validado.
+* No existen defectos críticos o altos abiertos.
+* No existen bloqueos que impidan la operación.
+
+O:
+
+## FAIL — PRODUCTION NOT READY
+
+Cuando exista cualquier bloqueador real.
+
+En caso de FAIL, especifica con precisión:
+
+* Qué falló.
+* Evidencia.
+* Impacto.
+* Corrección intentada.
+* Acción pendiente.
+* Responsable externo, si aplica.
+* Procedimiento exacto para completar el desbloqueo.
+
+No utilices estados ambiguos como:
+
+* Casi listo.
+* Parcialmente listo.
+* Listo con detalles.
+* Funciona en teoría.
+* Pendiente de validación menor.
+
+La certificación debe ser técnica, funcional, honesta y respaldada por evidencia.
+
+Comienza ahora con el backup y el descubrimiento completo del sistema.
+
+Continúa implementando, corrigiendo, compilando, probando, desplegando y validando hasta completar toda la misión conforme a los criterios anteriores.
